@@ -1,0 +1,17 @@
+{
+  "inputs": [
+    "CORE schemas"
+  ],
+  "repository": "NEXUSWAVE-API",
+  "modules": [
+    "Server OpenAPI",
+    "Node OpenAPI",
+    "Events AsyncAPI"
+  ],
+  "outputs": [
+    "Server",
+    "Nodes",
+    "SDK",
+    "Clients"
+  ]
+}

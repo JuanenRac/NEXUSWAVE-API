@@ -1,0 +1,80 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NEXUSWAVE node API",
+    "version": "0.0.1",
+    "license": {
+      "name": "GPL-3.0-or-later"
+    }
+  },
+  "paths": {
+    "/api/v1/identity": {
+      "get": {
+        "summary": "node.identity",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/capabilities": {
+      "get": {
+        "summary": "node.capabilities",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "summary": "node.health",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/config": {
+      "get": {
+        "summary": "node.config.get",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "put": {
+        "summary": "node.config.apply",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/command": {
+      "post": {
+        "summary": "node.command",
+        "responses": {
+          "200": {
+            "description": "Result of the command"
+          }
+        }
+      }
+    },
+    "/api/v1/update": {
+      "post": {
+        "summary": "node.update",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  }
+}

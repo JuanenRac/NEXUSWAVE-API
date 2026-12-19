@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "ecosystem": "NEXUSWAVE",
+  "name": "NEXUSWAVE-API",
+  "version": "0.0.1",
+  "role": "Formal and versioned HTTP, WebSocket and MQTT contract",
+  "stack": "OpenAPI + AsyncAPI, Python checks",
+  "technologies": [
+    "OpenAPI",
+    "AsyncAPI",
+    "Python"
+  ],
+  "deployment_target": "Any computer with Python 3.11+",
+  "maturity": "scaffolding",
+  "family": "Foundation",
+  "parent": null,
+  "native_version": "0.0.1",
+  "build": "python -m unittest discover -s tests",
+  "notes": "Repository skeleton. Nothing has been tried on real hardware."
+}

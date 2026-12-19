@@ -1,0 +1,57 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "NEXUSWAVE events",
+    "version": "0.0.1"
+  },
+  "servers": {
+    "broker": {
+      "host": "localhost:1883",
+      "protocol": "mqtt"
+    },
+    "server": {
+      "host": "localhost:18090",
+      "protocol": "ws"
+    }
+  },
+  "channels": {
+    "nodeMessage": {
+      "address": "nexuswave/{nodeId}/{channel}",
+      "parameters": {
+        "nodeId": {},
+        "channel": {}
+      },
+      "messages": {
+        "envelope": {
+          "payload": {
+            "$ref": "../schemas/envelope.schema.json"
+          }
+        }
+      }
+    },
+    "serverEvents": {
+      "address": "/api/v1/events",
+      "messages": {
+        "state": {
+          "payload": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  "operations": {
+    "publishNodeMessage": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/nodeMessage"
+      }
+    },
+    "receiveServerEvents": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/serverEvents"
+      }
+    }
+  }
+}
