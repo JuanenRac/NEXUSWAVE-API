@@ -1,6 +1,6 @@
 """NEXUSWAVE-API - resolution of $ref values.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 """
 
 from __future__ import annotations
