@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.2] - First release
+
 - Manual build workflow (`.github/workflows/package-build.yml`): the Python wheel and nexuswave-api-<version>.tgz (openapi, asyncapi, schemas, LICENSE), with `SHA256SUMS`, a build manifest and a build-provenance attestation. It signs and publishes nothing.
 
 - The check of `$ref` values now follows the JSON pointer rules: `~1` and `~0` escapes (needed for a reference to a route such as `/api/v1/chain`), percent-encoding, array indexes written as plain decimal numbers, `#` for the whole document and a file reference with a fragment; a reference that is not text fails instead of raising, and a property named `$ref` is looked into instead of being taken as a reference. New tests of the reference resolution; they fail without the change. Contract files unchanged.
