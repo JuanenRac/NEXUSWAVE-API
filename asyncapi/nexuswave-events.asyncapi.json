@@ -10,7 +10,7 @@
       "protocol": "mqtt"
     },
     "server": {
-      "host": "localhost:18090",
+      "host": "localhost:18190",
       "protocol": "ws"
     }
   },
