@@ -52,6 +52,15 @@ class ContractFilesTest(unittest.TestCase):
             codes, ["ingest_disabled", "unauthorized", "rejected", "invalid_json", "payload_too_large", "too_many_attempts"]
         )
 
+    def test_read_login_is_optional_and_described(self):
+        document = json.loads((ROOT / "openapi" / "nexuswave-server.openapi.json").read_text(encoding="utf-8"))
+        self.assertEqual(document["components"]["securitySchemes"]["readToken"], {"type": "http", "scheme": "bearer"})
+        for route in ("/api/v1/info", "/api/v1/nodes", "/api/v1/chain"):
+            get = document["paths"][route]["get"]
+            self.assertEqual(get["security"], [{}, {"readToken": []}], route)
+            self.assertEqual(sorted(get["responses"]), ["200", "401", "429"], route)
+        self.assertNotIn("security", document["paths"]["/healthz"]["get"])
+
     def test_chain_topic_is_described(self):
         events = json.loads((ROOT / "asyncapi" / "nexuswave-events.asyncapi.json").read_text(encoding="utf-8"))
         channel = events["channels"]["chainStatus"]
