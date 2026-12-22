@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- MQTT topic of the audio chain status (`nexuswave/{nodeId}/chain` in the AsyncAPI file): the node publishes one JSON object with the fields of `ChainNode` (not an envelope) with QoS 1, retained, every `chain_period_ms` (default 1000, between 250 and 60000, a setting of the node), and a reader takes a node as gone after `x-nexuswave-stale-after-ms` (10000). The payload schemas are carried in the AsyncAPI file and a test checks that they are the same as those of the server contract.
 - Server contract: `GET /api/v1/chain` returns the status of the audio chain of each node (level in dBFS, clock drift in ppm, RTP received, lost and reordered counters, peak limiter enabled and active, RDS PI and PS) with the schemas `ChainStatus`, `ChainNode`, `RtpCounters`, `PeakLimiter` and `RdsIdentity`, and a flag that says whether the values are simulated. A test checks that the schemas are described and closed.
 - The project manifest states its level of evidence (`evidence`: `none`, nothing has been shown to work on a bench or in use) and whether the repository depends on hardware (`hardware_bound`: `false`).
 

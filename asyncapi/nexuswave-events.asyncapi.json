@@ -27,7 +27,8 @@
             "$ref": "../schemas/envelope.schema.json"
           }
         }
-      }
+      },
+      "description": "Envelope messages of a node. The channel chain is not one of them: it carries the bare chain status (see chainStatus)."
     },
     "serverEvents": {
       "address": "/api/v1/events",
@@ -38,6 +39,29 @@
           }
         }
       }
+    },
+    "chainStatus": {
+      "address": "nexuswave/{nodeId}/chain",
+      "description": "Status of the audio chain of one node, published by the node on a fixed period. The payload is one JSON object with the fields of ChainNode (the same as one element of GET /api/v1/chain), not an envelope. Published with QoS 1 and retained, so a reader that connects late gets the last status at once. The period is a setting of the node (chain_period_ms in its settings file). A reader takes a node as gone when its updated_ms is older than x-nexuswave-stale-after-ms.",
+      "parameters": {
+        "nodeId": {
+          "description": "Node id: lower case letters, digits and hyphens, up to 63 characters, not starting with a hyphen."
+        }
+      },
+      "messages": {
+        "chainNode": {
+          "contentType": "application/json",
+          "payload": {
+            "$ref": "#/components/schemas/ChainNode"
+          }
+        }
+      },
+      "x-nexuswave-period-ms": {
+        "default": 1000,
+        "minimum": 250,
+        "maximum": 60000
+      },
+      "x-nexuswave-stale-after-ms": 10000
     }
   },
   "operations": {
@@ -51,6 +75,139 @@
       "action": "receive",
       "channel": {
         "$ref": "#/channels/serverEvents"
+      }
+    },
+    "publishChainStatus": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/chainStatus"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 1,
+          "retain": true,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "receiveChainStatus": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/chainStatus"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 1,
+          "retain": true,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChainNode": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "level_dbfs",
+          "clock_drift_ppm",
+          "rtp",
+          "peak_limiter",
+          "rds",
+          "updated_ms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+          },
+          "level_dbfs": {
+            "type": "number",
+            "maximum": 0,
+            "description": "Audio level in dB relative to full scale."
+          },
+          "clock_drift_ppm": {
+            "type": "number",
+            "description": "Drift between the clock of the source and the clock of the output, in parts per million."
+          },
+          "rtp": {
+            "$ref": "#/components/schemas/RtpCounters"
+          },
+          "peak_limiter": {
+            "$ref": "#/components/schemas/PeakLimiter"
+          },
+          "rds": {
+            "$ref": "#/components/schemas/RdsIdentity"
+          },
+          "updated_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Time of the last reading, in milliseconds since the Unix epoch."
+          }
+        }
+      },
+      "RtpCounters": {
+        "type": "object",
+        "required": [
+          "received",
+          "lost",
+          "reordered"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "received": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lost": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reordered": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "PeakLimiter": {
+        "type": "object",
+        "required": [
+          "enabled",
+          "active"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the limiter is switched on in the configuration (off by default)."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the limiter is reducing the peaks right now; never true when it is not enabled."
+          }
+        }
+      },
+      "RdsIdentity": {
+        "type": "object",
+        "required": [
+          "pi",
+          "ps"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "pi": {
+            "type": "string",
+            "pattern": "^[0-9A-F]{4}$",
+            "description": "Programme Identification code, four hexadecimal digits."
+          },
+          "ps": {
+            "type": "string",
+            "maxLength": 8,
+            "description": "Programme Service name, up to eight characters; empty when there is none."
+          }
+        }
       }
     }
   }

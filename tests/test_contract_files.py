@@ -40,6 +40,30 @@ class ContractFilesTest(unittest.TestCase):
         for name, schema in schemas.items():
             self.assertFalse(schema.get("additionalProperties", True), name)
 
+    def test_chain_topic_is_described(self):
+        events = json.loads((ROOT / "asyncapi" / "nexuswave-events.asyncapi.json").read_text(encoding="utf-8"))
+        channel = events["channels"]["chainStatus"]
+        self.assertEqual(channel["address"], "nexuswave/{nodeId}/chain")
+        self.assertEqual(channel["messages"]["chainNode"]["payload"]["$ref"], "#/components/schemas/ChainNode")
+        period = channel["x-nexuswave-period-ms"]
+        self.assertTrue(period["minimum"] <= period["default"] <= period["maximum"])
+        self.assertGreater(channel["x-nexuswave-stale-after-ms"], period["default"])
+        for name in ("publishChainStatus", "receiveChainStatus"):
+            operation = events["operations"][name]
+            self.assertEqual(operation["channel"]["$ref"], "#/channels/chainStatus")
+            self.assertEqual(operation["bindings"]["mqtt"]["qos"], 1)
+            self.assertIs(operation["bindings"]["mqtt"]["retain"], True)
+        self.assertEqual(events["operations"]["publishChainStatus"]["action"], "send")
+        self.assertEqual(events["operations"]["receiveChainStatus"]["action"], "receive")
+
+    def test_chain_payload_is_the_same_as_the_node_of_the_server_answer(self):
+        events = json.loads((ROOT / "asyncapi" / "nexuswave-events.asyncapi.json").read_text(encoding="utf-8"))
+        server = json.loads((ROOT / "openapi" / "nexuswave-server.openapi.json").read_text(encoding="utf-8"))
+        copied = events["components"]["schemas"]
+        self.assertEqual(sorted(copied), ["ChainNode", "PeakLimiter", "RdsIdentity", "RtpCounters"])
+        for name, schema in copied.items():
+            self.assertEqual(schema, server["components"]["schemas"][name], name)
+
     def test_schema_copy_matches_core(self):
         core = ROOT.parent / "NEXUSWAVE-CORE" / "src" / "nexuswave_core" / "schemas" / "envelope.schema.json"
         if not core.is_file():
