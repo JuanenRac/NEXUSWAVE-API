@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
+- Server contract: accounts and sessions (`/api/v1/login`, `/logout`, `/me` and its password and second factor, `/users`), the audit log (`/api/v1/audit`), backup and restore (`/api/v1/backup`, `/restore`) and the scheme `session`; the update routes take an administrator account as well as the token.
 - Server contract: the administrator update routes (`/api/v1/update`, `/check`, `/package`, `/apply`, `/rollback`), the scheme `adminToken` and the schema `UpdateError`.
 - Server contract: the read routes (`/api/v1/info`, `/api/v1/nodes`, `/api/v1/chain`) declare an optional bearer read token (scheme `readToken`) with the answers `401` and `429`; `/healthz` needs none.
 - Server contract: the message route declares `429` (too many failed tokens from one address, code `too_many_attempts`, header `Retry-After`).
