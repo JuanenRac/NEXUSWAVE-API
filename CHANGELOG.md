@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Server contract: `GET /api/v1/chain` returns the status of the audio chain of each node (level in dBFS, clock drift in ppm, RTP received, lost and reordered counters, peak limiter enabled and active, RDS PI and PS) with the schemas `ChainStatus`, `ChainNode`, `RtpCounters`, `PeakLimiter` and `RdsIdentity`, and a flag that says whether the values are simulated. A test checks that the schemas are described and closed.
 - The project manifest states its level of evidence (`evidence`: `none`, nothing has been shown to work on a bench or in use) and whether the repository depends on hardware (`hardware_bound`: `false`).
 
 ### Changed
