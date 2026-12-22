@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The check of `$ref` values now follows the JSON pointer rules: `~1` and `~0` escapes (needed for a reference to a route such as `/api/v1/chain`), percent-encoding, array indexes written as plain decimal numbers, `#` for the whole document and a file reference with a fragment; a reference that is not text fails instead of raising, and a property named `$ref` is looked into instead of being taken as a reference. New tests of the reference resolution; they fail without the change. Contract files unchanged.
+
 - Server contract: the message route now declares `413` (body over 64 KiB, code `payload_too_large`) and types the body of its errors with the new `ErrorBody` schema (`error`: `ingest_disabled`, `unauthorized`, `rejected`, `invalid_json` or `payload_too_large`); `400` also covers a body that is not valid JSON (`invalid_json`). A test checks the statuses and the codes.
 - READMEs regenerated from the shared source: the description now also mentions the audio chain status route and the MQTT topic of the contract.
 - MQTT topic of the audio chain status (`nexuswave/{nodeId}/chain` in the AsyncAPI file): the node publishes one JSON object with the fields of `ChainNode` (not an envelope) with QoS 1, retained, every `chain_period_ms` (default 1000, between 250 and 60000, a setting of the node), and a reader takes a node as gone after `x-nexuswave-stale-after-ms` (10000). The payload schemas are carried in the AsyncAPI file and a test checks that they are the same as those of the server contract.
