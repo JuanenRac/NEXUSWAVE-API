@@ -43,13 +43,13 @@ class ContractFilesTest(unittest.TestCase):
     def test_message_errors_are_typed(self):
         document = json.loads((ROOT / "openapi" / "nexuswave-server.openapi.json").read_text(encoding="utf-8"))
         responses = document["paths"]["/api/v1/messages"]["post"]["responses"]
-        self.assertEqual(sorted(responses), ["202", "400", "401", "413", "503"])
-        for status in ("400", "401", "413", "503"):
+        self.assertEqual(sorted(responses), ["202", "400", "401", "413", "429", "503"])
+        for status in ("400", "401", "413", "429", "503"):
             schema = responses[status]["content"]["application/json"]["schema"]
             self.assertEqual(schema["$ref"], "#/components/schemas/ErrorBody", status)
         codes = document["components"]["schemas"]["ErrorBody"]["properties"]["error"]["enum"]
         self.assertEqual(
-            codes, ["ingest_disabled", "unauthorized", "rejected", "invalid_json", "payload_too_large"]
+            codes, ["ingest_disabled", "unauthorized", "rejected", "invalid_json", "payload_too_large", "too_many_attempts"]
         )
 
     def test_chain_topic_is_described(self):

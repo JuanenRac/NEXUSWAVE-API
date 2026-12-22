@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Server contract: the message route declares `429` (too many failed tokens from one address, code `too_many_attempts`, header `Retry-After`).
+
 ## [0.0.2] - First release
 
 - Manual build workflow (`.github/workflows/package-build.yml`): the Python wheel and nexuswave-api-<version>.tgz (openapi, asyncapi, schemas, LICENSE), with `SHA256SUMS`, a build manifest and a build-provenance attestation. It signs and publishes nothing.
