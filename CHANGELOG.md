@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Server contract: health, logs, diagnostics file and restart of the service (`/api/v1/system`, `/system/logs`, `/system/diagnostics`, `/system/restart`).
 - README (eight languages): say that the server contract also declares the read token and the account, audit, backup, restore and update routes.
 
 
