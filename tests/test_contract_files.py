@@ -25,6 +25,21 @@ class ContractFilesTest(unittest.TestCase):
             for ref in refs(document):
                 self.assertTrue(resolves(document, path, ref), f"{path.name}: {ref}")
 
+    def test_chain_status_is_described(self):
+        document = json.loads((ROOT / "openapi" / "nexuswave-server.openapi.json").read_text(encoding="utf-8"))
+        schemas = document["components"]["schemas"]
+        get = document["paths"]["/api/v1/chain"]["get"]
+        self.assertEqual(get["responses"]["200"]["content"]["application/json"]["schema"]["$ref"], "#/components/schemas/ChainStatus")
+        self.assertEqual(
+            sorted(schemas["ChainNode"]["required"]),
+            sorted(["node_id", "level_dbfs", "clock_drift_ppm", "rtp", "peak_limiter", "rds", "updated_ms"]),
+        )
+        self.assertEqual(sorted(schemas["RtpCounters"]["required"]), ["lost", "received", "reordered"])
+        self.assertEqual(sorted(schemas["PeakLimiter"]["required"]), ["active", "enabled"])
+        self.assertEqual(sorted(schemas["RdsIdentity"]["required"]), ["pi", "ps"])
+        for name, schema in schemas.items():
+            self.assertFalse(schema.get("additionalProperties", True), name)
+
     def test_schema_copy_matches_core(self):
         core = ROOT.parent / "NEXUSWAVE-CORE" / "src" / "nexuswave_core" / "schemas" / "envelope.schema.json"
         if not core.is_file():
