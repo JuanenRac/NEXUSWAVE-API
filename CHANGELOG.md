@@ -2,7 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
 - README (eight languages): say that the server contract also declares the read token and the account, audit, backup, restore and update routes.
+
+
+- Server contract: recovery codes of the second factor (`/api/v1/me/2fa/recovery`, the codes answered by the confirmation, `recovery_codes_left` and a recovery code accepted at sign in).
 - The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
 - Server contract: accounts and sessions (`/api/v1/login`, `/logout`, `/me` and its password and second factor, `/users`), the audit log (`/api/v1/audit`), backup and restore (`/api/v1/backup`, `/restore`) and the scheme `session`; the update routes take an administrator account as well as the token.
 - Server contract: the administrator update routes (`/api/v1/update`, `/check`, `/package`, `/apply`, `/rollback`), the scheme `adminToken` and the schema `UpdateError`.
