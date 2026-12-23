@@ -39,7 +39,7 @@ File: `openapi/nexuswave-server.openapi.json`.
 | POST | `/api/v1/system/restart` | session or administrator token | admin | Saves and ends the server so that the service manager starts it again; off unless the server is set for it |
 | GET | `/api/v1/alarms` | none or read token or session | any | Active alarms and the latest changes, newest first, from the `node.alarm.event` messages received |
 | POST | `/api/v1/alarms/acknowledge` | session or administrator token | admin, technician, operator | Acknowledge an active alarm; it stays active until it is cleared |
-| POST | `/api/v1/nodes/{node_id}/commands` | session or administrator token | admin, technician, operator | Send an order to a node over MQTT; the node answers ACK or NACK and then done or failed |
+| POST | `/api/v1/nodes/{node_id}/commands` | session or administrator token | admin, technician, operator | Send an order to a node over MQTT; the node answers ACK or NACK and then done or failed; an operator may not send `restart` |
 | GET | `/api/v1/commands` | session or administrator token | admin, technician, operator | The latest orders and what became of them, newest first |
 | POST | `/api/v1/nodes/{node_id}/rds` | session or administrator token | admin, technician, operator | Send the RDS settings of a station to an RDS node over MQTT; the node checks them and answers like to any order |
 | GET | `/api/v1/redundancy` | none or read token or session | any | State of each main and backup chain: selected leg, mode, locks and health of the legs |
@@ -58,7 +58,7 @@ File: `openapi/nexuswave-server.openapi.json`.
 
 | Limit | Answer | Default | Window | Setting | What it counts |
 |---|---|---|---|---|---|
-| requests | 429 `rate_limited` | 0 | 60 s | `NEXUSWAVE_RATE_LIMIT_PER_MINUTE` | Requests of one address in a window, /healthz excepted. Off (0) unless it is set. |
+| requests | 429 `rate_limited` | 300 | 60 s | `NEXUSWAVE_RATE_LIMIT_PER_MINUTE` | Requests of one address in a window, /healthz excepted. 300 unless it is set; 0 switches it off. |
 | failed authentication | 429 `too_many_attempts` | 10 | 60 s | `NEXUSWAVE_AUTH_MAX_FAILURES` | Wrong tokens, passwords or codes of one address; at the limit even a right one is refused until the window ends. |
 | password checks at once | 429 `too_many_attempts` | 4 | - | - | Operations that derive a key or a password hash running at once. |
 | update apply | 429 `too_soon` | 1 | 300 s | - | An update is installed at most once in the window. |

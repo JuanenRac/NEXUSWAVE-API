@@ -4,7 +4,10 @@
 
 - Server contract: `POST /api/v1/nodes/{node_id}/rds` sends the RDS settings of a station to an RDS node, as the new order `rds.apply` (a new value of the names in the command list; administrator, technician or operator). The events file describes it. Nothing of it has been tried with a real node.
 ## [0.0.3] - Server contract for alarms, orders, chains and administration
+- Server contract: the limit of requests per address is on by default, at 300 a minute (`x-nexuswave-rate-limits`); `0` switches it off.
+- Server contract: an operator may not send the order `restart` to a node (`403`, `x-nexuswave-order-roles`); identify and the orders of the transmitter stay open to it.
 
+## [0.0.3] - Server contract for alarms, orders, chains and administration
 - Server contract: audio automation (`/api/v1/automation`, `/schedule`, `/history`, `/override`, `/release`): timed changes of source and profile with a weekly and dated calendar, silence fallback, manual override and history. It only selects; nothing of it switches RF on.
 - Server contract: the `404` of the events of an unknown chain takes the error shape that allows its code, `not_found`; the schema it named did not.
 - Server contract: state, events and orders of the main and backup chains (`/api/v1/redundancy`, `/{chain_id}/events`, `/override`, `/release`, `/unlock`) with the schemas of NEXUSWAVE-CORE. No order of these switches RF on. No server answers them yet.
