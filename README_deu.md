@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Die formale Schnittstelle zwischen Knoten, Server und Clients: OpenAPI-Dateien für Server und Knoten sowie eine AsyncAPI-Datei für die WebSocket- und MQTT-Ereignisse. Ohne Serverlogik. Es beschreibt die Audiokette: die Route GET /api/v1/chain im Serververtrag und das MQTT-Topic nexuswave/{nodeId}/chain (QoS 1, retained, eine Nachricht pro Periode) in der AsyncAPI-Datei, mit ihren Schemas. Der Serververtrag beschreibt außerdem das optionale Lese-Token und die Routen für Konten und Sitzungen, das Protokoll, Sicherung und Wiederherstellung sowie Aktualisierungen durch den Administrator.
+Die formale Schnittstelle zwischen Knoten, Server und Clients: OpenAPI-Dateien für Server und Knoten sowie eine AsyncAPI-Datei für die WebSocket- und MQTT-Ereignisse. Ohne Serverlogik. Es beschreibt die Audiokette: die Route GET /api/v1/chain im Serververtrag und das MQTT-Topic nexuswave/{nodeId}/chain (QoS 1, retained, eine Nachricht pro Periode) in der AsyncAPI-Datei, mit ihren Schemas. Der Serververtrag beschreibt außerdem das optionale Lese-Token und die Routen für Konten und Sitzungen, das Protokoll, Sicherung und Wiederherstellung sowie Aktualisierungen durch den Administrator. Außerdem beschreibt er die Routen für Alarme und für Befehle an Knoten, samt Bestätigung.
 
 ## Projektstatus
 
