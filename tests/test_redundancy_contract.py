@@ -42,6 +42,16 @@ class RedundancyContractTest(unittest.TestCase):
                     self.assertIsNone(body)
                 self.assertIn("RF is never switched on", item["post"]["description"])
 
+    def test_an_unknown_chain_has_an_answer_its_schema_allows(self):
+        for path, item in ROUTES.items():
+            for operation in item.values():
+                if "{chain_id}" not in path:
+                    continue
+                with self.subTest(path):
+                    name = operation["responses"]["404"]["content"]["application/json"]["schema"]["$ref"].rsplit("/", 1)[1]
+                    error = SCHEMAS[name]["properties"]["error"]
+                    self.assertIn("not_found", error.get("enum", ["not_found"]))
+
     def test_schemas_are_those_of_core(self):
         if not (CORE / "redundancy_status.schema.json").is_file():
             self.skipTest("NEXUSWAVE-CORE with the redundancy schemas is not next to this repository")
