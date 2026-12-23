@@ -43,3 +43,4 @@ PUT /api/v1/automation/schedule
 GET /api/v1/automation/history
 POST /api/v1/automation/override
 POST /api/v1/automation/release
+POST /api/v1/nodes/{node_id}/rds
