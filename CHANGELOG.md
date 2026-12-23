@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- `docs/API.md` lists every operation of the server and node contracts and every event channel. It is written from the contract files by `scripts/make_api_doc.py`, and a test fails when it is out of date.
+- Documentation of architecture and tests (`docs/`).
+
 ### Changed
 
 - Server contract: health, logs, diagnostics file and restart of the service (`/api/v1/system`, `/system/logs`, `/system/diagnostics`, `/system/restart`).
