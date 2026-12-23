@@ -46,6 +46,12 @@ File: `openapi/nexuswave-server.openapi.json`.
 | POST | `/api/v1/redundancy/{chain_id}/override` | session or administrator token | admin, technician, operator | Select the main or backup leg by hand and stop automatic switching |
 | POST | `/api/v1/redundancy/{chain_id}/release` | session or administrator token | admin, technician, operator | End the manual override; automatic switching starts its waiting times again |
 | POST | `/api/v1/redundancy/{chain_id}/unlock` | session or administrator token | admin, technician, operator | Clear the flapping and split brain locks of a chain |
+| GET | `/api/v1/automation` | none or read token or session | any | Source and profile that the schedule, the silence fallback or a person select now |
+| GET | `/api/v1/automation/schedule` | none or read token or session | any | The schedule: sources, profiles, default, calendar entries and silence fallback |
+| PUT | `/api/v1/automation/schedule` | session or administrator token | admin, technician | Replace the schedule |
+| GET | `/api/v1/automation/history` | none or read token or session | any | Changes of source and profile, overrides and silence fallback, oldest first |
+| POST | `/api/v1/automation/override` | session or administrator token | admin, technician, operator | Select a source and a profile by hand |
+| POST | `/api/v1/automation/release` | session or administrator token | admin, technician, operator | End the manual override |
 
 ### Server rate limits
 
