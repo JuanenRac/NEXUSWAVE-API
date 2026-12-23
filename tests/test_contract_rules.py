@@ -46,6 +46,12 @@ class AccessTest(unittest.TestCase):
             if set(roles) != ROLES:
                 self.assertIn("403", operation["responses"], name)
 
+    def test_restarting_a_node_is_left_to_administrators_and_technicians(self):
+        orders = OPERATIONS["POST /api/v1/nodes/{node_id}/commands"]
+        self.assertEqual(orders["x-nexuswave-order-roles"], {"restart": ["admin", "technician"]})
+        self.assertIn("operator", orders["x-nexuswave-roles"])
+        self.assertIn("restart", orders["responses"]["403"]["description"])
+
     def test_the_administrator_token_is_only_on_operations_of_an_administrator(self):
         for name, operation in OPERATIONS.items():
             if any("adminToken" in requirement for requirement in operation.get("security", [])):
@@ -70,7 +76,7 @@ class AnswerTest(unittest.TestCase):
     def test_the_rate_limits_are_described(self):
         limits = DOCUMENT["x-nexuswave-rate-limits"]
         self.assertEqual(sorted(limits), ["failed_authentication", "password_checks_at_once", "requests", "update_apply"])
-        self.assertEqual(limits["requests"]["default"], 0)
+        self.assertEqual(limits["requests"]["default"], 300)
         for name, limit in limits.items():
             self.assertEqual(limit["status"], 429, name)
             self.assertTrue(limit["description"], name)
