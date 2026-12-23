@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Server contract: `POST /api/v1/nodes/{node_id}/rds` sends the RDS settings of a station to an RDS node, as the new order `rds.apply` (a new value of the names in the command list; administrator, technician or operator). The events file describes it. Nothing of it has been tried with a real node.
+
 - Server contract: the limit of requests per address is on by default, at 300 a minute (`x-nexuswave-rate-limits`); `0` switches it off.
 - Server contract: an operator may not send the order `restart` to a node (`403`, `x-nexuswave-order-roles`); identify and the orders of the transmitter stay open to it.
 
