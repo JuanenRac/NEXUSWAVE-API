@@ -37,3 +37,9 @@ GET /api/v1/redundancy/{chain_id}/events
 POST /api/v1/redundancy/{chain_id}/override
 POST /api/v1/redundancy/{chain_id}/release
 POST /api/v1/redundancy/{chain_id}/unlock
+GET /api/v1/automation
+GET /api/v1/automation/schedule
+PUT /api/v1/automation/schedule
+GET /api/v1/automation/history
+POST /api/v1/automation/override
+POST /api/v1/automation/release
