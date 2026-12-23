@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Server contract: alarms (`GET /api/v1/alarms`, `POST /api/v1/alarms/acknowledge`) and orders to nodes (`POST /api/v1/nodes/{node_id}/commands`, `GET /api/v1/commands`), with the answers of the node, the time limits and the confirmation that switching RF on needs. The events file describes the alarm and order channels.
 - `docs/API.md` lists every operation of the server and node contracts and every event channel. It is written from the contract files by `scripts/make_api_doc.py`, and a test fails when it is out of date.
 - Documentation of architecture and tests (`docs/`).
 

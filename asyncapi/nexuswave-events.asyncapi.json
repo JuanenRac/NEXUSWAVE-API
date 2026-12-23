@@ -28,7 +28,7 @@
           }
         }
       },
-      "description": "Envelope messages of a node. The channel chain is not one of them: it carries the bare chain status (see chainStatus)."
+      "description": "Envelope messages of a node. The channel chain is not one of them: it carries the bare chain status (see chainStatus). Alarms use the channel node/alarm/event (payload alarm of NEXUSWAVE-CORE, whose optional node_id names the node it is about). Orders use node/command (payload command; destination is the node; msg_id equals request_id) and the node answers on node/command/result with correlation_id set to that request_id, result ack or nack and later done or failed, and an optional reason in the payload; an order past its expires_ms is refused with nack."
     },
     "serverEvents": {
       "address": "/api/v1/events",
