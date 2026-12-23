@@ -37,6 +37,10 @@ File: `openapi/nexuswave-server.openapi.json`.
 | GET | `/api/v1/system/logs` | session or administrator token | The last lines of the server since it started, oldest first: `lines` |
 | GET | `/api/v1/system/diagnostics` | session or administrator token | A diagnostics file without secrets, account names or network addresses |
 | POST | `/api/v1/system/restart` | session or administrator token | Saves and ends the server so that the service manager starts it again; off unless the server is set for it |
+| GET | `/api/v1/alarms` | none or read token | Active alarms and the latest changes, newest first, from the `node.alarm.event` messages received |
+| POST | `/api/v1/alarms/acknowledge` | session or administrator token | Acknowledge an active alarm; it stays active until it is cleared |
+| POST | `/api/v1/nodes/{node_id}/commands` | session or administrator token | Send an order to a node over MQTT; the node answers ACK or NACK and then done or failed |
+| GET | `/api/v1/commands` | session or administrator token | The latest orders and what became of them, newest first |
 
 ## Node (HTTP)
 
@@ -58,6 +62,6 @@ File: `asyncapi/nexuswave-events.asyncapi.json`.
 
 | Channel | Address | Description |
 |---|---|---|
-| nodeMessage | `nexuswave/{nodeId}/{channel}` | Envelope messages of a node. The channel chain is not one of them: it carries the bare chain status (see chainStatus). |
+| nodeMessage | `nexuswave/{nodeId}/{channel}` | Envelope messages of a node. The channel chain is not one of them: it carries the bare chain status (see chainStatus). Alarms use the channel node/alarm/event (payload alarm of NEXUSWAVE-CORE, whose optional node_id names the node it is about). Orders use node/command (payload command; destination is the node; msg_id equals request_id) and the node answers on node/command/result with correlation_id set to that request_id, result ack or nack and later done or failed, and an optional reason in the payload; an order past its expires_ms is refused with nack. |
 | serverEvents | `/api/v1/events` |  |
 | chainStatus | `nexuswave/{nodeId}/chain` | Status of the audio chain of one node, published by the node on a fixed period. The payload is one JSON object with the fields of ChainNode (the same as one element of GET /api/v1/chain), not an envelope. Published with QoS 1 and retained, so a reader that connects late gets the last status at once. The period is a setting of the node (chain_period_ms in its settings file). A reader takes a node as gone when its updated_ms is older than x-nexuswave-stale-after-ms. |
