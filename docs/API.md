@@ -41,6 +41,11 @@ File: `openapi/nexuswave-server.openapi.json`.
 | POST | `/api/v1/alarms/acknowledge` | session or administrator token | admin, technician, operator | Acknowledge an active alarm; it stays active until it is cleared |
 | POST | `/api/v1/nodes/{node_id}/commands` | session or administrator token | admin, technician, operator | Send an order to a node over MQTT; the node answers ACK or NACK and then done or failed |
 | GET | `/api/v1/commands` | session or administrator token | admin, technician, operator | The latest orders and what became of them, newest first |
+| GET | `/api/v1/redundancy` | none or read token or session | any | State of each main and backup chain: selected leg, mode, locks and health of the legs |
+| GET | `/api/v1/redundancy/{chain_id}/events` | none or read token or session | any | The switching events of one chain, oldest first |
+| POST | `/api/v1/redundancy/{chain_id}/override` | session or administrator token | admin, technician, operator | Select the main or backup leg by hand and stop automatic switching |
+| POST | `/api/v1/redundancy/{chain_id}/release` | session or administrator token | admin, technician, operator | End the manual override; automatic switching starts its waiting times again |
+| POST | `/api/v1/redundancy/{chain_id}/unlock` | session or administrator token | admin, technician, operator | Clear the flapping and split brain locks of a chain |
 
 ### Server rate limits
 

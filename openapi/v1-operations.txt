@@ -32,3 +32,8 @@ GET /api/v1/alarms
 POST /api/v1/alarms/acknowledge
 POST /api/v1/nodes/{node_id}/commands
 GET /api/v1/commands
+GET /api/v1/redundancy
+GET /api/v1/redundancy/{chain_id}/events
+POST /api/v1/redundancy/{chain_id}/override
+POST /api/v1/redundancy/{chain_id}/release
+POST /api/v1/redundancy/{chain_id}/unlock
