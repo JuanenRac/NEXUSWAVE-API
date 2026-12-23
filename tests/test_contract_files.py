@@ -49,7 +49,7 @@ class ContractFilesTest(unittest.TestCase):
             self.assertEqual(schema["$ref"], "#/components/schemas/ErrorBody", status)
         codes = document["components"]["schemas"]["ErrorBody"]["properties"]["error"]["enum"]
         self.assertEqual(
-            codes, ["ingest_disabled", "unauthorized", "rejected", "invalid_json", "payload_too_large", "too_many_attempts"]
+            codes, ["ingest_disabled", "unauthorized", "rejected", "invalid_json", "payload_too_large", "too_many_attempts", "rate_limited"]
         )
 
     def test_read_login_is_optional_and_described(self):
@@ -57,7 +57,7 @@ class ContractFilesTest(unittest.TestCase):
         self.assertEqual(document["components"]["securitySchemes"]["readToken"], {"type": "http", "scheme": "bearer"})
         for route in ("/api/v1/info", "/api/v1/nodes", "/api/v1/chain"):
             get = document["paths"][route]["get"]
-            self.assertEqual(get["security"], [{}, {"readToken": []}], route)
+            self.assertEqual(get["security"], [{}, {"readToken": []}, {"session": []}], route)
             self.assertEqual(sorted(get["responses"]), ["200", "401", "429"], route)
         self.assertNotIn("security", document["paths"]["/healthz"]["get"])
 

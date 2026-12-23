@@ -41,21 +41,40 @@ def access(operation: dict[str, Any]) -> str:
     return " or ".join(names)
 
 
+def roles(operation: dict[str, Any]) -> str:
+    """The roles of an account that may call the operation; a dash when no account is involved."""
+    declared = operation.get("x-nexuswave-roles")
+    if not declared:
+        return "-"
+    return "any" if len(declared) == 4 else ", ".join(declared)
+
+
 def build() -> str:
     lines = ["# Operations", "",
              "Written by `python scripts/make_api_doc.py` from the contract files, which are the source. "
              "The access column is what the contract declares; a server may ask for less or more according to its settings.",
              ""]
     for title, name in HTTP:
-        lines += [f"## {title} (HTTP)", "", f"File: `{name}`.", "", "| Method | Path | Access | Summary |",
-                  "|---|---|---|---|"]
-        for path, item in _load(name)["paths"].items():
+        document = _load(name)
+        lines += [f"## {title} (HTTP)", "", f"File: `{name}`.", "", "| Method | Path | Access | Roles | Summary |",
+                  "|---|---|---|---|---|"]
+        for path, item in document["paths"].items():
             for method in METHODS:
                 if method in item:
                     operation = item[method]
                     lines.append(f"| {method.upper()} | `{path}` | {access(operation)} | "
-                                 f"{_cell(operation.get('summary', ''))} |")
+                                 f"{roles(operation)} | {_cell(operation.get('summary', ''))} |")
         lines.append("")
+        limits = document.get("x-nexuswave-rate-limits")
+        if limits:
+            lines += [f"### {title} rate limits", "", "| Limit | Answer | Default | Window | Setting | What it counts |",
+                      "|---|---|---|---|---|---|"]
+            for key, limit in limits.items():
+                window = f"{limit['window_ms'] // 1000} s" if "window_ms" in limit else "-"
+                setting = f"`{limit['setting']}`" if "setting" in limit else "-"
+                lines.append(f"| {key.replace('_', ' ')} | {limit['status']} `{limit['error']}` | {limit['default']} | "
+                             f"{window} | {setting} | {_cell(limit['description'])} |")
+            lines.append("")
     lines += ["## Events", "", f"File: `{EVENTS}`.", "", "| Channel | Address | Description |", "|---|---|---|"]
     for name, channel in _load(EVENTS)["channels"].items():
         lines.append(f"| {name} | `{channel['address']}` | {_cell(channel.get('description', ''))} |")

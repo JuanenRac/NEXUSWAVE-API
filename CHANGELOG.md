@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Server contract: a schema for every answer of every operation, so a server can be checked against it.
+- Server contract: the roles that may call each operation (`x-nexuswave-roles`); the read routes say that a session serves too.
+- Server contract: the rate limits (`x-nexuswave-rate-limits`), with a new limit of requests per address that is off unless it is set (`429`, `rate_limited`, `Retry-After`); the body routes declare `400` and `413`.
+- Versioning and deprecation policy (`docs/VERSIONING.md`), checked by tests against the list of published operations (`openapi/v1-operations.txt`).
 - Server contract: alarms (`GET /api/v1/alarms`, `POST /api/v1/alarms/acknowledge`) and orders to nodes (`POST /api/v1/nodes/{node_id}/commands`, `GET /api/v1/commands`), with the answers of the node, the time limits and the confirmation that switching RF on needs. The events file describes the alarm and order channels.
 - `docs/API.md` lists every operation of the server and node contracts and every event channel. It is written from the contract files by `scripts/make_api_doc.py`, and a test fails when it is out of date.
 - Documentation of architecture and tests (`docs/`).
