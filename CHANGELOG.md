@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Server contract: state, events and orders of the main and backup chains (`/api/v1/redundancy`, `/{chain_id}/events`, `/override`, `/release`, `/unlock`) with the schemas of NEXUSWAVE-CORE. No order of these switches RF on. No server answers them yet.
 - Server contract: a schema for every answer of every operation, so a server can be checked against it.
 - Server contract: the roles that may call each operation (`x-nexuswave-roles`); the read routes say that a session serves too.
 - Server contract: the rate limits (`x-nexuswave-rate-limits`), with a new limit of requests per address that is off unless it is set (`429`, `rate_limited`, `Retry-After`); the body routes declare `400` and `413`.
