@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.3] - Server contract for alarms, orders, chains and administration
+
 - Server contract: audio automation (`/api/v1/automation`, `/schedule`, `/history`, `/override`, `/release`): timed changes of source and profile with a weekly and dated calendar, silence fallback, manual override and history. It only selects; nothing of it switches RF on.
 - Server contract: the `404` of the events of an unknown chain takes the error shape that allows its code, `not_found`; the schema it named did not.
 - Server contract: state, events and orders of the main and backup chains (`/api/v1/redundancy`, `/{chain_id}/events`, `/override`, `/release`, `/unlock`) with the schemas of NEXUSWAVE-CORE. No order of these switches RF on. No server answers them yet.
