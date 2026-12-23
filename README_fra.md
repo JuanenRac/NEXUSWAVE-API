@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-L'interface formelle entre nœuds, serveur et clients : des fichiers OpenAPI pour le serveur et pour un nœud, et un fichier AsyncAPI pour les événements WebSocket et MQTT. Aucune logique serveur. Il décrit la chaîne audio : la route GET /api/v1/chain dans le contrat du serveur et le topic MQTT nexuswave/{nodeId}/chain (QoS 1, retenu, un message par période) dans le fichier AsyncAPI, avec leurs schémas. Le contrat du serveur déclare aussi le jeton de lecture facultatif et les routes des comptes et sessions, du journal d'audit, de la sauvegarde et restauration et des mises à jour par l'administrateur.
+L'interface formelle entre nœuds, serveur et clients : des fichiers OpenAPI pour le serveur et pour un nœud, et un fichier AsyncAPI pour les événements WebSocket et MQTT. Aucune logique serveur. Il décrit la chaîne audio : la route GET /api/v1/chain dans le contrat du serveur et le topic MQTT nexuswave/{nodeId}/chain (QoS 1, retenu, un message par période) dans le fichier AsyncAPI, avec leurs schémas. Le contrat du serveur déclare aussi le jeton de lecture facultatif et les routes des comptes et sessions, du journal d'audit, de la sauvegarde et restauration et des mises à jour par l'administrateur. Il déclare aussi les routes des alarmes et des ordres aux nœuds, avec leur confirmation.
 
 ## État du projet
 

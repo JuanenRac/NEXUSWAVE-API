@@ -12,6 +12,7 @@
 
 ### Changed
 
+- README (eight languages): mention the alarm routes and the routes of the orders to nodes. The repository structure figure is up to date.
 - Server contract: health, logs, diagnostics file and restart of the service (`/api/v1/system`, `/system/logs`, `/system/diagnostics`, `/system/restart`).
 - README (eight languages): say that the server contract also declares the read token and the account, audit, backup, restore and update routes.
 
