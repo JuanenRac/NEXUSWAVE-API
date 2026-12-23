@@ -2,8 +2,7 @@
 
 ## [Unreleased]
 
-- README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS.
-
+- Server contract: audio automation (`/api/v1/automation`, `/schedule`, `/history`, `/override`, `/release`): timed changes of source and profile with a weekly and dated calendar, silence fallback, manual override and history. It only selects; nothing of it switches RF on.
 - Server contract: the `404` of the events of an unknown chain takes the error shape that allows its code, `not_found`; the schema it named did not.
 - Server contract: state, events and orders of the main and backup chains (`/api/v1/redundancy`, `/{chain_id}/events`, `/override`, `/release`, `/unlock`) with the schemas of NEXUSWAVE-CORE. No order of these switches RF on. No server answers them yet.
 - Server contract: a schema for every answer of every operation, so a server can be checked against it.
@@ -16,6 +15,7 @@
 
 ### Changed
 
+- README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS.
 - README (eight languages): mention the alarm routes and the routes of the orders to nodes. The repository structure figure is up to date.
 - Server contract: health, logs, diagnostics file and restart of the service (`/api/v1/system`, `/system/logs`, `/system/diagnostics`, `/system/restart`).
 - README (eight languages): say that the server contract also declares the read token and the account, audit, backup, restore and update routes.
