@@ -54,3 +54,5 @@ PUT /api/v1/nodes/{node_id}/rds-live
 POST /api/v1/nodes/{node_id}/rds-live/sources/{source_id}/value
 POST /api/v1/rds-sources/test
 POST /api/v1/rds-live/preview
+GET /api/v1/nodes/{node_id}/power-schedule
+PUT /api/v1/nodes/{node_id}/power-schedule

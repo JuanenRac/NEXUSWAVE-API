@@ -51,6 +51,8 @@ File: `openapi/nexuswave-server.openapi.json`.
 | POST | `/api/v1/nodes/{node_id}/rds-live/sources/{source_id}/value` | session or administrator token | admin, technician, operator | Bring a value to a webhook source |
 | POST | `/api/v1/rds-sources/test` | session or administrator token | admin, technician | Try a source |
 | POST | `/api/v1/rds-live/preview` | session or administrator token | admin, technician | What the live texts would be at another moment |
+| GET | `/api/v1/nodes/{node_id}/power-schedule` | none or read token or session | any | Power timetable of a transmitter and the level it asks for |
+| PUT | `/api/v1/nodes/{node_id}/power-schedule` | session or administrator token | admin, technician | Set the power timetable of a transmitter |
 | GET | `/api/v1/redundancy` | none or read token or session | any | State of each main and backup chain: selected leg, mode, locks and health of the legs |
 | GET | `/api/v1/redundancy/{chain_id}/events` | none or read token or session | any | The switching events of one chain, oldest first |
 | POST | `/api/v1/redundancy/{chain_id}/override` | session or administrator token | admin, technician, operator | Select the main or backup leg by hand and stop automatic switching |
