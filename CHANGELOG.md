@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- CodeQL workflow: newer pinned version of the CodeQL action.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - README (eight languages): the quick facts give the number of automated tests. The list of repositories includes NEXUSWAVE-IOS.
 - Server contract: `POST /api/v1/nodes/{node_id}/rds` sends the RDS settings of a station to an RDS node, as the new order `rds.apply` (a new value of the names in the command list; administrator, technician or operator). The events file describes it. Nothing of it has been tried with a real node.
