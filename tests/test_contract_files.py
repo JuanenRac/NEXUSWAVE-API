@@ -81,9 +81,24 @@ class ContractFilesTest(unittest.TestCase):
         events = json.loads((ROOT / "asyncapi" / "nexuswave-events.asyncapi.json").read_text(encoding="utf-8"))
         server = json.loads((ROOT / "openapi" / "nexuswave-server.openapi.json").read_text(encoding="utf-8"))
         copied = events["components"]["schemas"]
-        self.assertEqual(sorted(copied), ["ChainNode", "PeakLimiter", "RdsIdentity", "RtpCounters"])
+        self.assertEqual(
+            sorted(copied),
+            ["ChainMeters", "ChainNode", "ChannelLevel", "InputMeters", "MpxMeters", "PeakLimiter", "RdsIdentity", "RtpCounters"],
+        )
         for name, schema in copied.items():
             self.assertEqual(schema, server["components"]["schemas"][name], name)
+
+    def test_the_meters_and_the_simulated_mark_are_optional_and_asked_for(self):
+        document = json.loads((ROOT / "openapi" / "nexuswave-server.openapi.json").read_text(encoding="utf-8"))
+        schemas = document["components"]["schemas"]
+        for name in ("simulated", "meters"):
+            self.assertIn(name, schemas["ChainNode"]["properties"])
+            self.assertNotIn(name, schemas["ChainNode"]["required"])
+        parameter = document["paths"]["/api/v1/chain"]["get"]["parameters"][0]
+        self.assertEqual((parameter["name"], parameter["required"], parameter["schema"]["enum"]), ("detail", False, ["meters"]))
+        self.assertEqual(sorted(schemas["InputMeters"]["required"]), ["clipped_samples", "left", "right", "silence"])
+        # A value of the composite that could not be obtained is left out.
+        self.assertEqual(schemas["MpxMeters"]["required"], [])
 
     def test_schema_copy_matches_core(self):
         core = ROOT.parent / "NEXUSWAVE-CORE" / "src" / "nexuswave_core" / "schemas" / "envelope.schema.json"
