@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Server contract: live texts of the RDS of a node (`GET` and `PUT /api/v1/nodes/{node_id}/rds-live`, a webhook value and `POST /api/v1/rds-sources/test`): name and RadioText from MQTT, an HTTP address, the metadata of a stream, a file or a webhook, RadioTexts in turn, names with the time, the day and the frequency, a timetable and messages by the clock. Every part can be switched off. Off until turned on; it never changes TA, TP or PTY.
 - Server contract: how long the history of readings is kept can be read and changed (`GET` and `PUT /api/v1/history-settings`), with a limit that follows the free space of the data folder.
 - Server contract: the emission log (`GET /api/v1/emission`): which source and profile were selected, since when, until when and why, with simulated periods marked. It records a selection only; nothing of it switches RF on.
 - Server contract: level meters of the chain. A node may state `simulated` and `meters` (peak and RMS of the input left and right, silence and clipped samples; peak deviation, pilot and RDS of the composite). `GET /api/v1/chain` gives them only with `?detail=meters`, so that a client of the previous contract sees the same fields as before; `simulated` of the answer is true when any node says so.
