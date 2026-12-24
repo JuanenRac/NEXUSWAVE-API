@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Pruebas | 34 (`unittest`) |
+| Pruebas | 35 (`unittest`) |
 
 ## Resumen
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-La interfaz formal entre nodos, servidor y clientes: ficheros OpenAPI del servidor y de un nodo, y un fichero AsyncAPI para los eventos WebSocket y MQTT. No contiene lógica de servidor. Describe la cadena de audio: la ruta GET /api/v1/chain en el contrato del servidor y el topic MQTT nexuswave/{nodeId}/chain (QoS 1, retenido, un mensaje por periodo) en el fichero AsyncAPI, con sus esquemas. El contrato del servidor declara además el token de lectura opcional y las rutas de cuentas y sesiones, registro de auditoría, copia y restauración, y actualizaciones del administrador. Declara además las rutas de alarmas y las de las órdenes a los nodos, con su confirmación. El contrato del servidor tiene además el histórico de lecturas de los nodos, con el valor mínimo, medio y máximo de cada intervalo y la marca de lecturas simuladas. Declara también las rutas de las cadenas principal y de reserva (estado, eventos y órdenes); ninguna de esas órdenes enciende la RF.
+La interfaz formal entre nodos, servidor y clientes: ficheros OpenAPI del servidor y de un nodo, y un fichero AsyncAPI para los eventos WebSocket y MQTT. No contiene lógica de servidor. Describe la cadena de audio: la ruta GET /api/v1/chain en el contrato del servidor y el topic MQTT nexuswave/{nodeId}/chain (QoS 1, retenido, un mensaje por periodo) en el fichero AsyncAPI, con sus esquemas. El contrato del servidor declara además el token de lectura opcional y las rutas de cuentas y sesiones, registro de auditoría, copia y restauración, y actualizaciones del administrador. Declara además las rutas de alarmas y las de las órdenes a los nodos, con su confirmación. El contrato del servidor tiene además el histórico de lecturas de los nodos, con el valor mínimo, medio y máximo de cada intervalo y la marca de lecturas simuladas. Declara también las rutas de las cadenas principal y de reserva (estado, eventos y órdenes); ninguna de esas órdenes enciende la RF. Declara además los textos en directo del RDS de un nodo, la orden rds.apply, el horario de potencia de un transmisor (solo simulación), cuánto se guarda el histórico, el registro de emisión y, a petición, los medidores de nivel de la cadena. Las rutas más nuevas envían una consigna de potencia al nodo de un transmisor y dan, en el registro de emisión, los silencios que informan los nodos.
 
 ## Estado del proyecto
 

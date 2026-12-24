@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Test | 34 (`unittest`) |
+| Test | 35 (`unittest`) |
 
 ## Panoramica
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-L'interfaccia formale tra nodi, server e client: file OpenAPI per il server e per un nodo e un file AsyncAPI per gli eventi WebSocket e MQTT. Non contiene logica del server. Descrive la catena audio: la rotta GET /api/v1/chain nel contratto del server e il topic MQTT nexuswave/{nodeId}/chain (QoS 1, retained, un messaggio per periodo) nel file AsyncAPI, con i relativi schemi. Il contratto del server dichiara anche il token di lettura facoltativo e le rotte per account e sessioni, registro di audit, backup e ripristino e aggiornamenti dell'amministratore. Dichiara inoltre le rotte degli allarmi e dei comandi ai nodi, con la relativa conferma. Il contratto del server ha anche lo storico delle letture dei nodi, con il valore minimo, medio e massimo di ogni intervallo e il contrassegno delle letture simulate. Dichiara anche le rotte delle catene principale e di riserva (stato, eventi e comandi); nessuno di questi comandi accende la RF.
+L'interfaccia formale tra nodi, server e client: file OpenAPI per il server e per un nodo e un file AsyncAPI per gli eventi WebSocket e MQTT. Non contiene logica del server. Descrive la catena audio: la rotta GET /api/v1/chain nel contratto del server e il topic MQTT nexuswave/{nodeId}/chain (QoS 1, retained, un messaggio per periodo) nel file AsyncAPI, con i relativi schemi. Il contratto del server dichiara anche il token di lettura facoltativo e le rotte per account e sessioni, registro di audit, backup e ripristino e aggiornamenti dell'amministratore. Dichiara inoltre le rotte degli allarmi e dei comandi ai nodi, con la relativa conferma. Il contratto del server ha anche lo storico delle letture dei nodi, con il valore minimo, medio e massimo di ogni intervallo e il contrassegno delle letture simulate. Dichiara anche le rotte delle catene principale e di riserva (stato, eventi e comandi); nessuno di questi comandi accende la RF. Dichiara inoltre i testi in diretta dell'RDS di un nodo, il comando rds.apply, l'orario di potenza di un trasmettitore (solo simulazione), la durata dello storico, il registro di emissione e, su richiesta, i misuratori di livello della catena. Le rotte più recenti inviano un valore di potenza al nodo di un trasmettitore e riportano, nel registro di emissione, i silenzi segnalati dai nodi.
 
 ## Stato del progetto
 
