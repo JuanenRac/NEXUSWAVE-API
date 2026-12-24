@@ -44,3 +44,5 @@ GET /api/v1/automation/history
 POST /api/v1/automation/override
 POST /api/v1/automation/release
 POST /api/v1/nodes/{node_id}/rds
+GET /api/v1/history
+GET /api/v1/history/{node_id}

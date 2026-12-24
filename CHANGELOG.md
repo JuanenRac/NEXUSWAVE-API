@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Server contract: history of the readings of the nodes (`GET /api/v1/history` and `/api/v1/history/{node_id}`), with the lowest, mean and highest value of each time step and the mark of simulated readings. The events file says which messages it is made of.
 - CodeQL workflow: newer pinned version of the CodeQL action.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - README (eight languages): the quick facts give the number of automated tests. The list of repositories includes NEXUSWAVE-IOS.
