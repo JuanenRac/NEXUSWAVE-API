@@ -46,3 +46,6 @@ POST /api/v1/automation/release
 POST /api/v1/nodes/{node_id}/rds
 GET /api/v1/history
 GET /api/v1/history/{node_id}
+GET /api/v1/history-settings
+PUT /api/v1/history-settings
+GET /api/v1/emission

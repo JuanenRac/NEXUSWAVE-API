@@ -14,6 +14,8 @@ File: `openapi/nexuswave-server.openapi.json`.
 | GET | `/api/v1/chain` | none or read token or session | any | Status of the audio chain of each node: level, clock drift, RTP counters, peak limiter and RDS |
 | GET | `/api/v1/history` | none or read token or session | any | The readings the server keeps: one series per node, kind and metric |
 | GET | `/api/v1/history/{node_id}` | none or read token or session | any | The history of the readings of one node |
+| GET | `/api/v1/history-settings` | none or read token or session | any | How long the readings are kept and how long they can be kept |
+| PUT | `/api/v1/history-settings` | session or administrator token | admin, technician | Choose how long the readings are kept |
 | POST | `/api/v1/messages` | ingest token | - | Ingest one message of the contract |
 | GET | `/api/v1/update` | session or administrator token | admin, technician | Installed versions, staged plan, job and history of updates |
 | POST | `/api/v1/update/check` | session or administrator token | admin, technician | Download and verify the newest GitHub release; installs nothing |
@@ -55,6 +57,7 @@ File: `openapi/nexuswave-server.openapi.json`.
 | GET | `/api/v1/automation/history` | none or read token or session | any | Changes of source and profile, overrides and silence fallback, oldest first |
 | POST | `/api/v1/automation/override` | session or administrator token | admin, technician, operator | Select a source and a profile by hand |
 | POST | `/api/v1/automation/release` | session or administrator token | admin, technician, operator | End the manual override |
+| GET | `/api/v1/emission` | none or read token or session | any | What was on air, period by period |
 
 ### Server rate limits
 
