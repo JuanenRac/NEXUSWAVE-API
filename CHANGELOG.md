@@ -10,6 +10,7 @@
 
 - Server contract: the limit of requests per address is on by default, at 300 a minute (`x-nexuswave-rate-limits`); `0` switches it off.
 - Server contract: an operator may not send the order `restart` to a node (`403`, `x-nexuswave-order-roles`); identify and the orders of the transmitter stay open to it.
+- README (eight languages): the history of the readings of the nodes in the server contract.
 
 ## [0.0.3] - Server contract for alarms, orders, chains and administration
 - Server contract: audio automation (`/api/v1/automation`, `/schedule`, `/history`, `/override`, `/release`): timed changes of source and profile with a weekly and dated calendar, silence fallback, manual override and history. It only selects; nothing of it switches RF on.
