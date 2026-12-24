@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Server contract: one power setpoint to the node of a transmitter (`POST /api/v1/nodes/{node_id}/power`), sent as the new order `transmitter.power.set`; the node's own maximum wins and nothing of it switches RF on.
+- Server contract: the power timetable takes `mute` and `send`; its status says when a fault, an open interlock or mute hold the level, what the node reported and the last order, and each change carries its reason.
+- New telemetry type `transmitter.status` (envelope schema and events file), kept in the history with the kind `transmitter`.
+- Server contract: the emission log gives the silences the nodes report (`silences`), switchable with `GET` and `PUT /api/v1/emission/settings`, on unless switched off. Tried with simulated nodes only.
 - Server contract: power timetable of a transmitter (`GET` and `PUT /api/v1/nodes/{node_id}/power-schedule`), in simulation: no node takes a power order yet.
 - Server contract: live texts of the RDS of a node (`GET` and `PUT /api/v1/nodes/{node_id}/rds-live`, a webhook value and `POST /api/v1/rds-sources/test`): name and RadioText from MQTT, an HTTP address, the metadata of a stream, a file or a webhook, RadioTexts in turn, names with the time, the day and the frequency, a timetable and messages by the clock. Every part can be switched off. Off until turned on; it never changes TA, TP or PTY.
 - Server contract: how long the history of readings is kept can be read and changed (`GET` and `PUT /api/v1/history-settings`), with a limit that follows the free space of the data folder.
