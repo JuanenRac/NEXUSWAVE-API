@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Server contract: level meters of the chain. A node may state `simulated` and `meters` (peak and RMS of the input left and right, silence and clipped samples; peak deviation, pilot and RDS of the composite). `GET /api/v1/chain` gives them only with `?detail=meters`, so that a client of the previous contract sees the same fields as before; `simulated` of the answer is true when any node says so.
 - Server contract: history of the readings of the nodes (`GET /api/v1/history` and `/api/v1/history/{node_id}`), with the lowest, mean and highest value of each time step and the mark of simulated readings. The events file says which messages it is made of.
 - CodeQL workflow: newer pinned version of the CodeQL action.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
