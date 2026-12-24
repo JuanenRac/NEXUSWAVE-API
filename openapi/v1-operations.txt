@@ -49,3 +49,8 @@ GET /api/v1/history/{node_id}
 GET /api/v1/history-settings
 PUT /api/v1/history-settings
 GET /api/v1/emission
+GET /api/v1/nodes/{node_id}/rds-live
+PUT /api/v1/nodes/{node_id}/rds-live
+POST /api/v1/nodes/{node_id}/rds-live/sources/{source_id}/value
+POST /api/v1/rds-sources/test
+POST /api/v1/rds-live/preview
