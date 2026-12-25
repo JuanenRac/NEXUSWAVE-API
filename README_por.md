@@ -25,13 +25,13 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.5-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**Ponto da situação:** versão 0.0.4. Por agora, existem as primeiras peças da cadeia de áudio, experimentadas apenas com testes automáticos e em simulação; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.
+**Ponto da situação:** versão 0.0.5. Por agora, existem as primeiras peças da cadeia de áudio, experimentadas apenas com testes automáticos e em simulação; as restantes funções descritas abaixo estão previstas. Nada foi experimentado em hardware real.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 
 O NEXUSWAVE é uma plataforma modular de nós, subsistemas e ferramentas para gerar, processar, distribuir, supervisionar e controlar a radiodifusão FM analógica. Trabalha com MPX em banda base; não gera nem amplifica RF.
 
-A interface formal entre nós, servidor e clientes: ficheiros OpenAPI do servidor e de um nó e um ficheiro AsyncAPI dos eventos WebSocket e MQTT. Não contém lógica de servidor. Descreve a cadeia de áudio: a rota GET /api/v1/chain no contrato do servidor e o tópico MQTT nexuswave/{nodeId}/chain (QoS 1, retido, uma mensagem por período) no ficheiro AsyncAPI, com os respetivos esquemas. O contrato do servidor declara também o token de leitura opcional e as rotas de contas e sessões, registo de auditoria, cópia e reposição e atualizações do administrador. Declara também as rotas dos alarmes e das ordens aos nós, com a respetiva confirmação. O contrato do servidor tem também o histórico das leituras dos nós, com o valor mínimo, médio e máximo de cada intervalo e a marca das leituras simuladas. Declara também as rotas das cadeias principal e de reserva (estado, eventos e ordens); nenhuma dessas ordens liga a RF. Declara também os textos em direto do RDS de um nó, a ordem rds.apply, o horário de potência de um emissor (apenas simulação), o tempo de conservação do histórico, o registo de emissão e, a pedido, os medidores de nível da cadeia. As rotas mais recentes enviam um valor de potência ao nó de um emissor e dão, no registo de emissão, os silêncios comunicados pelos nós.
+A interface formal entre nós, servidor e clientes: ficheiros OpenAPI do servidor e de um nó e um ficheiro AsyncAPI dos eventos WebSocket e MQTT. Não contém lógica de servidor. Descreve a cadeia de áudio: a rota GET /api/v1/chain no contrato do servidor e o tópico MQTT nexuswave/{nodeId}/chain (QoS 1, retido, uma mensagem por período) no ficheiro AsyncAPI, com os respetivos esquemas. O contrato do servidor declara também o token de leitura opcional e as rotas de contas e sessões, registo de auditoria, cópia e reposição e atualizações do administrador. Declara também as rotas dos alarmes e das ordens aos nós, com a respetiva confirmação. O contrato do servidor tem também o histórico das leituras dos nós, com o valor mínimo, médio e máximo de cada intervalo e a marca das leituras simuladas. Declara também as rotas das cadeias principal e de reserva (estado, eventos e ordens); nenhuma dessas ordens liga a RF. Declara também os textos em direto do RDS de um nó, a ordem rds.apply, o horário de potência de um emissor (apenas simulação), o tempo de conservação do histórico, o registo de emissão e, a pedido, os medidores de nível da cadeia. As rotas mais recentes enviam um valor de potência ao nó de um emissor e dão, no registo de emissão, os silêncios comunicados pelos nós. O contrato do servidor declara também o emparelhamento de um telemóvel por QR e os interruptores do emparelhamento e da descoberta na rede local (ambos desligados de fábrica), e as mensagens de trânsito (TMC) e avisos de emergência (EWS) do RDS: os seus interruptores, desligados de fábrica, a função e a confirmação que um alarme ou um teste exigem, o tempo máximo, uma rota para o terminar e os avisos no registo de emissão.
 
 ## Estado do projeto
 

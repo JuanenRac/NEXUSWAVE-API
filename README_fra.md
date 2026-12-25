@@ -25,13 +25,13 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.5-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**Où en est le projet :** version 0.0.4. Pour l'instant, il y a les premières pièces de la chaîne audio, essayées seulement avec des tests automatiques et en simulation ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
+**Où en est le projet :** version 0.0.5. Pour l'instant, il y a les premières pièces de la chaîne audio, essayées seulement avec des tests automatiques et en simulation ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-L'interface formelle entre nœuds, serveur et clients : des fichiers OpenAPI pour le serveur et pour un nœud, et un fichier AsyncAPI pour les événements WebSocket et MQTT. Aucune logique serveur. Il décrit la chaîne audio : la route GET /api/v1/chain dans le contrat du serveur et le topic MQTT nexuswave/{nodeId}/chain (QoS 1, retenu, un message par période) dans le fichier AsyncAPI, avec leurs schémas. Le contrat du serveur déclare aussi le jeton de lecture facultatif et les routes des comptes et sessions, du journal d'audit, de la sauvegarde et restauration et des mises à jour par l'administrateur. Il déclare aussi les routes des alarmes et des ordres aux nœuds, avec leur confirmation. Le contrat du serveur décrit aussi l'historique des mesures des nœuds, avec le minimum, la moyenne et le maximum de chaque intervalle et la marque des mesures simulées. Il déclare aussi les routes des chaînes principale et de secours (état, événements et ordres) ; aucun de ces ordres ne met la RF en marche. Il déclare aussi les textes en direct du RDS d'un nœud, l'ordre rds.apply, l'horaire de puissance d'un émetteur (simulation seulement), la durée de conservation de l'historique, le journal d'émission et, sur demande, les indicateurs de niveau de la chaîne. Les routes les plus récentes envoient une consigne de puissance au nœud d'un émetteur et donnent, dans le journal d'émission, les silences signalés par les nœuds.
+L'interface formelle entre nœuds, serveur et clients : des fichiers OpenAPI pour le serveur et pour un nœud, et un fichier AsyncAPI pour les événements WebSocket et MQTT. Aucune logique serveur. Il décrit la chaîne audio : la route GET /api/v1/chain dans le contrat du serveur et le topic MQTT nexuswave/{nodeId}/chain (QoS 1, retenu, un message par période) dans le fichier AsyncAPI, avec leurs schémas. Le contrat du serveur déclare aussi le jeton de lecture facultatif et les routes des comptes et sessions, du journal d'audit, de la sauvegarde et restauration et des mises à jour par l'administrateur. Il déclare aussi les routes des alarmes et des ordres aux nœuds, avec leur confirmation. Le contrat du serveur décrit aussi l'historique des mesures des nœuds, avec le minimum, la moyenne et le maximum de chaque intervalle et la marque des mesures simulées. Il déclare aussi les routes des chaînes principale et de secours (état, événements et ordres) ; aucun de ces ordres ne met la RF en marche. Il déclare aussi les textes en direct du RDS d'un nœud, l'ordre rds.apply, l'horaire de puissance d'un émetteur (simulation seulement), la durée de conservation de l'historique, le journal d'émission et, sur demande, les indicateurs de niveau de la chaîne. Les routes les plus récentes envoient une consigne de puissance au nœud d'un émetteur et donnent, dans le journal d'émission, les silences signalés par les nœuds. Le contrat du serveur décrit aussi l'appairage d'un téléphone par QR code et les interrupteurs de l'appairage et de la découverte sur le réseau local (désactivés d'usine), ainsi que les messages de trafic (TMC) et les alertes d'urgence (EWS) du RDS : leurs interrupteurs, désactivés d'usine, le rôle et la confirmation qu'exige une alarme ou un test, sa durée maximale, une route pour y mettre fin et les alertes dans le journal d'émission.
 
 ## État du projet
 
