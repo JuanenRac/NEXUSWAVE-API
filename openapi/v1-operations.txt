@@ -59,3 +59,7 @@ PUT /api/v1/nodes/{node_id}/power-schedule
 POST /api/v1/nodes/{node_id}/power
 GET /api/v1/emission/settings
 PUT /api/v1/emission/settings
+GET /api/v1/pairing-settings
+PUT /api/v1/pairing-settings
+POST /api/v1/pairing/code
+GET /api/v1/pairing/{code}
