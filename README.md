@@ -25,13 +25,13 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.5-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**Where it stands:** version 0.0.4. So far there are the first pieces of the audio chain, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.
+**Where it stands:** version 0.0.5. So far there are the first pieces of the audio chain, tried only with automated tests and in simulation; the rest of the features below are planned. Nothing has been tried on real hardware.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-The formal interface between nodes, server and clients: OpenAPI files for the server and for a node, and an AsyncAPI file for the WebSocket and MQTT events. It contains no server logic. It describes the audio chain: the route GET /api/v1/chain in the server contract and the MQTT topic nexuswave/{nodeId}/chain (QoS 1, retained, one message per period) in the AsyncAPI file, with their schemas. The server contract also declares the optional read token and the routes for accounts and sessions, the audit log, backup and restore, and administrator updates. It also declares the alarm routes and the routes of the orders to nodes, with their confirmation. The server contract also has the history of the readings of the nodes, with the lowest, mean and highest value of each time step and the mark of simulated readings. It declares the routes of the main and backup chains too (state, events and orders); none of these orders switches RF on. It also declares the live texts of the RDS of a node, the order rds.apply, the power timetable of a transmitter (simulation only), how long the history is kept, the emission log and, on request, the level meters of the chain. The newest routes send one power setpoint to the node of a transmitter and give, in the emission log, the silences that nodes report.
+The formal interface between nodes, server and clients: OpenAPI files for the server and for a node, and an AsyncAPI file for the WebSocket and MQTT events. It contains no server logic. It describes the audio chain: the route GET /api/v1/chain in the server contract and the MQTT topic nexuswave/{nodeId}/chain (QoS 1, retained, one message per period) in the AsyncAPI file, with their schemas. The server contract also declares the optional read token and the routes for accounts and sessions, the audit log, backup and restore, and administrator updates. It also declares the alarm routes and the routes of the orders to nodes, with their confirmation. The server contract also has the history of the readings of the nodes, with the lowest, mean and highest value of each time step and the mark of simulated readings. It declares the routes of the main and backup chains too (state, events and orders); none of these orders switches RF on. It also declares the live texts of the RDS of a node, the order rds.apply, the power timetable of a transmitter (simulation only), how long the history is kept, the emission log and, on request, the level meters of the chain. The newest routes send one power setpoint to the node of a transmitter and give, in the emission log, the silences that nodes report. The server contract also declares pairing a phone by QR and the switches of pairing and of discovery on the local network (both off from the factory), and the traffic messages (TMC) and emergency warnings (EWS) of RDS: their switches, off from the factory, the role and confirmation an alarm or a test needs, its time limit, a route to end it and the warnings in the emission log.
 
 ## Project status
 

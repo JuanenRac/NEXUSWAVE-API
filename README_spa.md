@@ -25,13 +25,13 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.5-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**Dónde está:** versión 0.0.4. Por ahora hay las primeras piezas de la cadena de audio, probadas solo con pruebas automáticas y en simulación; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.
+**Dónde está:** versión 0.0.5. Por ahora hay las primeras piezas de la cadena de audio, probadas solo con pruebas automáticas y en simulación; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-La interfaz formal entre nodos, servidor y clientes: ficheros OpenAPI del servidor y de un nodo, y un fichero AsyncAPI para los eventos WebSocket y MQTT. No contiene lógica de servidor. Describe la cadena de audio: la ruta GET /api/v1/chain en el contrato del servidor y el topic MQTT nexuswave/{nodeId}/chain (QoS 1, retenido, un mensaje por periodo) en el fichero AsyncAPI, con sus esquemas. El contrato del servidor declara además el token de lectura opcional y las rutas de cuentas y sesiones, registro de auditoría, copia y restauración, y actualizaciones del administrador. Declara además las rutas de alarmas y las de las órdenes a los nodos, con su confirmación. El contrato del servidor tiene además el histórico de lecturas de los nodos, con el valor mínimo, medio y máximo de cada intervalo y la marca de lecturas simuladas. Declara también las rutas de las cadenas principal y de reserva (estado, eventos y órdenes); ninguna de esas órdenes enciende la RF. Declara además los textos en directo del RDS de un nodo, la orden rds.apply, el horario de potencia de un transmisor (solo simulación), cuánto se guarda el histórico, el registro de emisión y, a petición, los medidores de nivel de la cadena. Las rutas más nuevas envían una consigna de potencia al nodo de un transmisor y dan, en el registro de emisión, los silencios que informan los nodos.
+La interfaz formal entre nodos, servidor y clientes: ficheros OpenAPI del servidor y de un nodo, y un fichero AsyncAPI para los eventos WebSocket y MQTT. No contiene lógica de servidor. Describe la cadena de audio: la ruta GET /api/v1/chain en el contrato del servidor y el topic MQTT nexuswave/{nodeId}/chain (QoS 1, retenido, un mensaje por periodo) en el fichero AsyncAPI, con sus esquemas. El contrato del servidor declara además el token de lectura opcional y las rutas de cuentas y sesiones, registro de auditoría, copia y restauración, y actualizaciones del administrador. Declara además las rutas de alarmas y las de las órdenes a los nodos, con su confirmación. El contrato del servidor tiene además el histórico de lecturas de los nodos, con el valor mínimo, medio y máximo de cada intervalo y la marca de lecturas simuladas. Declara también las rutas de las cadenas principal y de reserva (estado, eventos y órdenes); ninguna de esas órdenes enciende la RF. Declara además los textos en directo del RDS de un nodo, la orden rds.apply, el horario de potencia de un transmisor (solo simulación), cuánto se guarda el histórico, el registro de emisión y, a petición, los medidores de nivel de la cadena. Las rutas más nuevas envían una consigna de potencia al nodo de un transmisor y dan, en el registro de emisión, los silencios que informan los nodos. El contrato del servidor declara además el emparejado de un teléfono por QR y los interruptores del emparejado y del descubrimiento en la red local (ambos apagados de fábrica), y los mensajes de tráfico (TMC) y avisos de emergencia (EWS) del RDS: sus interruptores, apagados de fábrica, el rol y la confirmación que exige una alarma o una prueba, su tiempo máximo, una ruta para terminarla y los avisos en el registro de emisión.
 
 ## Estado del proyecto
 

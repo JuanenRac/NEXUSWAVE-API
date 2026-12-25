@@ -25,13 +25,13 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.5-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**A che punto è:** versione 0.0.4. Finora ci sono i primi pezzi della catena audio, provati solo con test automatici e in simulazione; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
+**A che punto è:** versione 0.0.5. Finora ci sono i primi pezzi della catena audio, provati solo con test automatici e in simulazione; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-L'interfaccia formale tra nodi, server e client: file OpenAPI per il server e per un nodo e un file AsyncAPI per gli eventi WebSocket e MQTT. Non contiene logica del server. Descrive la catena audio: la rotta GET /api/v1/chain nel contratto del server e il topic MQTT nexuswave/{nodeId}/chain (QoS 1, retained, un messaggio per periodo) nel file AsyncAPI, con i relativi schemi. Il contratto del server dichiara anche il token di lettura facoltativo e le rotte per account e sessioni, registro di audit, backup e ripristino e aggiornamenti dell'amministratore. Dichiara inoltre le rotte degli allarmi e dei comandi ai nodi, con la relativa conferma. Il contratto del server ha anche lo storico delle letture dei nodi, con il valore minimo, medio e massimo di ogni intervallo e il contrassegno delle letture simulate. Dichiara anche le rotte delle catene principale e di riserva (stato, eventi e comandi); nessuno di questi comandi accende la RF. Dichiara inoltre i testi in diretta dell'RDS di un nodo, il comando rds.apply, l'orario di potenza di un trasmettitore (solo simulazione), la durata dello storico, il registro di emissione e, su richiesta, i misuratori di livello della catena. Le rotte più recenti inviano un valore di potenza al nodo di un trasmettitore e riportano, nel registro di emissione, i silenzi segnalati dai nodi.
+L'interfaccia formale tra nodi, server e client: file OpenAPI per il server e per un nodo e un file AsyncAPI per gli eventi WebSocket e MQTT. Non contiene logica del server. Descrive la catena audio: la rotta GET /api/v1/chain nel contratto del server e il topic MQTT nexuswave/{nodeId}/chain (QoS 1, retained, un messaggio per periodo) nel file AsyncAPI, con i relativi schemi. Il contratto del server dichiara anche il token di lettura facoltativo e le rotte per account e sessioni, registro di audit, backup e ripristino e aggiornamenti dell'amministratore. Dichiara inoltre le rotte degli allarmi e dei comandi ai nodi, con la relativa conferma. Il contratto del server ha anche lo storico delle letture dei nodi, con il valore minimo, medio e massimo di ogni intervallo e il contrassegno delle letture simulate. Dichiara anche le rotte delle catene principale e di riserva (stato, eventi e comandi); nessuno di questi comandi accende la RF. Dichiara inoltre i testi in diretta dell'RDS di un nodo, il comando rds.apply, l'orario di potenza di un trasmettitore (solo simulazione), la durata dello storico, il registro di emissione e, su richiesta, i misuratori di livello della catena. Le rotte più recenti inviano un valore di potenza al nodo di un trasmettitore e riportano, nel registro di emissione, i silenzi segnalati dai nodi. Il contratto del server descrive anche l'abbinamento di un telefono tramite QR e gli interruttori dell'abbinamento e del rilevamento sulla rete locale (disattivati di fabbrica), oltre ai messaggi sul traffico (TMC) e agli avvisi di emergenza (EWS) dell'RDS: i loro interruttori, disattivati di fabbrica, il ruolo e la conferma richiesti per un allarme o una prova, la durata massima, una rotta per terminarlo e gli avvisi nel registro di emissione.
 
 ## Stato del progetto
 
