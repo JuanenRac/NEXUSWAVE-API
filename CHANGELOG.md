@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Server contract: traffic messages (TMC) and emergency warnings (EWS) in the RDS settings, off from the factory: the switches `GET` and `PUT /api/v1/rds-alerts`, `confirm` on `POST /api/v1/nodes/{node_id}/rds` for an alarm or a test (administrator or technician), its time limit (30 minutes unless `ews_max_min` says otherwise), `POST /api/v1/nodes/{node_id}/rds-warning/end` and the `warnings` of the emission log. Not checked against any receiver.
 - Server contract: pairing a phone by QR (`POST /api/v1/pairing/code`, `GET /api/v1/pairing/{code}`) and the switches of pairing and of discovery on the local network (`GET` and `PUT /api/v1/pairing-settings`), both off from the factory.
 
 ## [0.0.4] - Contract of the new RDS and transmitter routes
