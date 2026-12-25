@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "NEXUSWAVE",
   "name": "NEXUSWAVE-API",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "role": "Formal and versioned HTTP, WebSocket and MQTT contract",
   "stack": "OpenAPI + AsyncAPI, Python checks",
   "technologies": [
@@ -16,7 +16,7 @@
   "hardware_bound": false,
   "family": "Foundation",
   "parent": null,
-  "native_version": "0.0.3",
+  "native_version": "0.0.4",
   "build": "python -m unittest discover -s tests",
   "notes": "OpenAPI files for the server and the nodes and an AsyncAPI file for the WebSocket and MQTT events, covering the audio chain, accounts, audit, backup, updates, alarms, orders to nodes and the main and backup chains. It contains no server logic. Nothing has been tried on real hardware."
 }

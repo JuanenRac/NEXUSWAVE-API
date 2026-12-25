@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.4] - Contract of the new RDS and transmitter routes
+
 - Server contract: a power above the maximum of the transmitter node is limited to it; the power timetable status and the answer of a setpoint by hand carry `limited` (optional). What a node reported holds the timetable only while the report is fresh.
 - Server contract: what the node of a transmitter reported also gives its frequency and whether it takes power orders (`frequency_mhz` and `power_control` of the power timetable status, both optional).
 - Server contract: one power setpoint to the node of a transmitter (`POST /api/v1/nodes/{node_id}/power`), sent as the new order `transmitter.power.set`; the node's own maximum wins and nothing of it switches RF on.
