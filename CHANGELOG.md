@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Server contract: pairing a phone by QR (`POST /api/v1/pairing/code`, `GET /api/v1/pairing/{code}`) and the switches of pairing and of discovery on the local network (`GET` and `PUT /api/v1/pairing-settings`), both off from the factory.
+
 ## [0.0.4] - Contract of the new RDS and transmitter routes
 
 - Server contract: a power above the maximum of the transmitter node is limited to it; the power timetable status and the answer of a setpoint by hand carry `limited` (optional). What a node reported holds the timetable only while the report is fresh.

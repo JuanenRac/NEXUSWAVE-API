@@ -68,6 +68,10 @@ File: `openapi/nexuswave-server.openapi.json`.
 | POST | `/api/v1/nodes/{node_id}/power` | session or administrator token | admin, technician | Send one power setpoint to the node of a transmitter |
 | GET | `/api/v1/emission/settings` | none or read token or session | any | Whether the silences the nodes report are recorded |
 | PUT | `/api/v1/emission/settings` | session or administrator token | admin, technician | Switch the recording of silences on or off |
+| GET | `/api/v1/pairing-settings` | session or administrator token | admin, technician | The switches of pairing by QR and of discovery on the network |
+| PUT | `/api/v1/pairing-settings` | session or administrator token | admin | Switch pairing by QR or discovery on or off |
+| POST | `/api/v1/pairing/code` | session or administrator token | admin | A code of one use and five minutes for the QR that sets up the app of a phone |
+| GET | `/api/v1/pairing/{code}` | none declared | - | What a code opens, once; no session |
 
 ### Server rate limits
 
