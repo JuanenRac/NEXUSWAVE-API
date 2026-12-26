@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
 - Server contract: the FM frequency of a transmitter node (`POST /api/v1/nodes/{node_id}/frequency`, order `transmitter.frequency.set`, with a confirmation) and the RDS settings last sent to a node (`GET /api/v1/nodes/{node_id}/rds`).
 
 - Server contract: the clock of the screens has a selectable source: internet time or the time of the computer, which is given also when the system has not synchronised it (`computer_utc_ms`, `computer_synced`).
