@@ -8551,6 +8551,326 @@
           }
         ]
       }
+    },
+    "/api/v1/audio/points": {
+      "get": {
+        "summary": "The measuring points of the audio path",
+        "description": "The readings at the input and output of the audio processor and of the stereo coder that follows it, and whether listening is on. A point has no `channels` while nothing is measured there.",
+        "security": [
+          {},
+          {
+            "readToken": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician",
+          "operator",
+          "observer"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioPoints"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A read token is configured and it is missing or wrong (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong read tokens from this address (`too_many_attempts`); `Retry-After` gives the seconds to wait; or over the request limit of the server (`rate_limited`)",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/audio/listen": {
+      "put": {
+        "summary": "Switch listening",
+        "description": "Off from the factory. Written in the audit log.",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "adminToken": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioPoints"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not what is asked (`rejected`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The account has not the role (`forbidden`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The body is too large (`payload_too_large`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong attempts from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Neither an administrator token nor account exists (`admin_disabled`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AudioListenChange"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/audio/listen/{point}": {
+      "get": {
+        "summary": "Listen at a point of the audio path",
+        "description": "Two seconds of the sound at the point, as a WAV file of 16-bit stereo at 24 kHz, for the device that asks. The piece after it starts 2000 ms later. No node sends its audio yet: the only sound is made up by the simulation and carries the header `x-nexuswave-simulated: 1`.",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "adminToken": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician",
+          "operator"
+        ],
+        "parameters": [
+          {
+            "name": "point",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "stream",
+                "processor",
+                "coder"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "Moment the piece starts, in milliseconds since 1970; at most one minute from the clock of the server. Now when left out.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "x-nexuswave-simulated": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "1"
+                  ]
+                }
+              },
+              "x-nexuswave-from": {
+                "description": "Moment the piece starts, in milliseconds since 1970; ask for the next one 2000 ms later.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "audio/wav": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`from` is not a moment near the clock of the server (`rejected`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The account has not the role (`forbidden`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such point (`not_found`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Listening is off (`listen_off`), or nothing gives audio (`no_audio`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong attempts from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Neither an administrator token nor account exists (`admin_disabled`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -13553,6 +13873,123 @@
           "name": {
             "type": "string",
             "pattern": "^[a-z0-9_-]{1,32}$"
+          }
+        }
+      },
+      "AudioListenChange": {
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AudioChannel": {
+        "type": "object",
+        "required": [
+          "name",
+          "peak_dbfs",
+          "rms_dbfs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right",
+              "composite"
+            ]
+          },
+          "peak_dbfs": {
+            "type": "number",
+            "minimum": -120,
+            "maximum": 0,
+            "description": "Highest sample of the window, in dB relative to full scale; -120 is silence."
+          },
+          "rms_dbfs": {
+            "type": "number",
+            "minimum": -120,
+            "maximum": 0,
+            "description": "RMS of the window, in dB relative to full scale; -120 is silence."
+          }
+        }
+      },
+      "AudioPoint": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "processor_input",
+              "processor_output",
+              "coder_input",
+              "coder_output"
+            ]
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AudioChannel"
+            }
+          },
+          "mpx": {
+            "$ref": "#/components/schemas/ProcessorComposite"
+          }
+        }
+      },
+      "AudioPoints": {
+        "type": "object",
+        "required": [
+          "available",
+          "simulated",
+          "window_ms",
+          "listen",
+          "points"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Something measures the points."
+          },
+          "simulated": {
+            "type": "boolean"
+          },
+          "window_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "listen": {
+            "type": "object",
+            "required": [
+              "enabled",
+              "available"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "available": {
+                "type": "boolean",
+                "description": "Something gives audio to listen to."
+              }
+            }
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AudioPoint"
+            }
           }
         }
       }

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Server contract: the measuring points of the audio path (`GET /api/v1/audio/points`) and listening at one of them (`PUT /api/v1/audio/listen`, off from the factory, and `GET /api/v1/audio/listen/{point}`).
+
 ## [0.0.6] - Every contract error names its code
 
 - Contracts: every error answer now names its codes, also the ones that only said it in words (wrong or missing token, ingest not configured, unknown component, nothing to go back to, a request that cannot be read).
