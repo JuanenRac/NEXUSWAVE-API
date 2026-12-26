@@ -94,6 +94,74 @@ File: `openapi/nexuswave-server.openapi.json`.
 | POST | `/api/v1/processor/presets` | session or administrator token | admin, technician | Keep the settings in use as a preset |
 | DELETE | `/api/v1/processor/presets/{name}` | session or administrator token | admin, technician | Delete a preset |
 
+### Server error codes
+
+The `error` of an answer that is not a success. A client treats a code it does not know by its HTTP status.
+
+| Code | Status | Operations |
+|---|---|---|
+| `admin_disabled` | 503 | 54 |
+| `already_on` | 409 | 1 |
+| `bad_address` | 400 | 1 |
+| `bad_backup` | 400 | 1 |
+| `bad_certificate` | 400 | 1 |
+| `bad_fingerprint` | 400 | 1 |
+| `bad_node` | 400 | 1 |
+| `bad_package` | 422 | 2 |
+| `bad_password` | 400 | 1 |
+| `bad_signature` | 422 | 3 |
+| `bad_signature_file` | 422 | 1 |
+| `built_in` | 409 | 2 |
+| `busy` | 409 | 11 |
+| `code_required` | 401 | 1 |
+| `conflict` | 409 | 1 |
+| `download_failed` | 502 | 1 |
+| `ews_disabled` | 403 | 1 |
+| `ews_invalid` | 400 | 1 |
+| `exists` | 409 | 1 |
+| `fault` | 409 | 1 |
+| `forbidden` | 403 | 54 |
+| `full` | 409 | 3 |
+| `hash_mismatch` | 422 | 3 |
+| `helper_unavailable` | 503 | 11 |
+| `ingest_disabled` | 503 | 2 |
+| `interlock` | 409 | 1 |
+| `invalid_json` | 400 | 10 |
+| `last_admin` | 409 | 4 |
+| `mute` | 409 | 1 |
+| `new_distribution` | 409 | 1 |
+| `no_broker` | 503 | 10 |
+| `no_key` | 422 | 1 |
+| `no_plan` | 409 | 3 |
+| `no_storage` | 503 | 15 |
+| `node_firmware_off` | 403 | 2 |
+| `not_confirmed` | 400, 409 | 8 |
+| `not_found` | 404 | 21 |
+| `not_installed` | 409 | 2 |
+| `not_newer` | 409 | 2 |
+| `not_on` | 409 | 1 |
+| `nothing_to_go_back_to` | 409 | 1 |
+| `payload_too_large` | 413 | 43 |
+| `rate_limited` | 429 | 84 |
+| `rejected` | 400 | 33 |
+| `restart_off` | 403 | 1 |
+| `source_off` | 403 | 4 |
+| `system_off` | 403 | 2 |
+| `timetable` | 409 | 1 |
+| `tmc_disabled` | 403 | 1 |
+| `tmc_invalid` | 400 | 1 |
+| `tmc_message_invalid` | 400 | 1 |
+| `too_large` | 413 | 1 |
+| `too_many_attempts` | 429 | 81 |
+| `too_soon` | 429 | 2 |
+| `unauthorized` | 401 | 83 |
+| `unknown_component` | 400 | 2 |
+| `update_off` | 403 | 6 |
+| `warning_on` | 409 | 1 |
+| `weak_password` | 400 | 5 |
+| `wrong_code` | 400 | 1 |
+| `wrong_password` | 403 | 4 |
+
 ### Server rate limits
 
 | Limit | Answer | Default | Window | Setting | What it counts |

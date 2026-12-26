@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Contracts: every error answer now names its codes, also the ones that only said it in words (wrong or missing token, ingest not configured, unknown component, nothing to go back to, a request that cannot be read).
+- `docs/API.md` has a table of the error codes of each HTTP contract: with which statuses each comes and how many operations may answer it. A test keeps every error answer with its code.
 - Server contract: the audio processor (`GET` and `PUT /api/v1/processor`, `POST /api/v1/processor/presets`, `DELETE /api/v1/processor/presets/{name}`): switch off from the factory, bypass, every setting with its range, presets and readings.
 - Sending firmware to a node takes the certificate of that node (`certificate`, PEM) along with its SHA-256, and answers `bad_certificate` when they do not match.
 - Server contract: new firmware for a node (`GET /api/v1/node-firmware`, `POST /api/v1/node-firmware/image` and `/send`), off from the factory.
