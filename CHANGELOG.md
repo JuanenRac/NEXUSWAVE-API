@@ -3,6 +3,11 @@
 ## [Unreleased]
 
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
+- Server contract: the FM frequency of a transmitter node (`POST /api/v1/nodes/{node_id}/frequency`, order `transmitter.frequency.set`, with a confirmation) and the RDS settings last sent to a node (`GET /api/v1/nodes/{node_id}/rds`).
+
+- Server contract: the clock of the screens has a selectable source: internet time or the time of the computer, which is given also when the system has not synchronised it (`computer_utc_ms`, `computer_synced`).
+- Server contract: the clock of the screens (`GET` and `PUT /api/v1/time`, `GET /api/v1/time/zones`): IANA time zone, internet time with a settable NTP server, and no time when none can be trusted.
+- Server contract: the measuring points of the audio path (`GET /api/v1/audio/points`) and listening at one of them (`PUT /api/v1/audio/listen`, off from the factory, and `GET /api/v1/audio/listen/{point}`).
 
 ## [0.0.6] - Every contract error names its code
 
