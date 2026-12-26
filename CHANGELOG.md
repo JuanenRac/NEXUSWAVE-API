@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Server contract: the clock of the screens (`GET` and `PUT /api/v1/time`, `GET /api/v1/time/zones`): IANA time zone, internet time with a settable NTP server, and no time when none can be trusted.
+
 ## [0.0.6] - Every contract error names its code
 
 - Contracts: every error answer now names its codes, also the ones that only said it in words (wrong or missing token, ingest not configured, unknown component, nothing to go back to, a request that cannot be read).

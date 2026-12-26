@@ -84,3 +84,6 @@ GET /api/v1/processor
 PUT /api/v1/processor
 POST /api/v1/processor/presets
 DELETE /api/v1/processor/presets/{name}
+GET /api/v1/time
+PUT /api/v1/time
+GET /api/v1/time/zones
