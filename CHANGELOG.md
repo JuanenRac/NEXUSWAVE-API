@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Sending firmware to a node takes the certificate of that node (`certificate`, PEM) along with its SHA-256, and answers `bad_certificate` when they do not match.
 - Server contract: new firmware for a node (`GET /api/v1/node-firmware`, `POST /api/v1/node-firmware/image` and `/send`), off from the factory.
 - Server contract: the Debian packages of the machine (`GET /api/v1/update/system`, `POST /api/v1/update/system/check` and `/upgrade`), off from the factory.
 - Shared project tool: `ctest` runs with `--no-tests=error`, and the changelog is no longer merged with `merge=union`.
