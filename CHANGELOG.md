@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.6] - Every contract error names its code
+
 - Contracts: every error answer now names its codes, also the ones that only said it in words (wrong or missing token, ingest not configured, unknown component, nothing to go back to, a request that cannot be read).
 - `docs/API.md` has a table of the error codes of each HTTP contract: with which statuses each comes and how many operations may answer it. A test keeps every error answer with its code.
 - Server contract: the audio processor (`GET` and `PUT /api/v1/processor`, `POST /api/v1/processor/presets`, `DELETE /api/v1/processor/presets/{name}`): switch off from the factory, bypass, every setting with its range, presets and readings.
