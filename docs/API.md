@@ -75,6 +75,12 @@ File: `openapi/nexuswave-server.openapi.json`.
 | GET | `/api/v1/rds-alerts` | none or read token or session | any | The server switches of traffic messages and emergency warnings, and the warnings that are on |
 | PUT | `/api/v1/rds-alerts` | session or administrator token | admin | Switch the sending of traffic messages or of emergency warnings on or off |
 | POST | `/api/v1/nodes/{node_id}/rds-warning/end` | session or administrator token | admin, technician, operator | End the emergency alarm or test that is on at an RDS node |
+| GET | `/api/v1/network` | none or read token or session | any | The network readings of the nodes |
+| PUT | `/api/v1/network` | session or administrator token | admin, technician | Switch the warning of one network path down on or off |
+| GET | `/api/v1/notices` | session or administrator token | admin | The e-mail and Telegram channels |
+| PUT | `/api/v1/notices` | session or administrator token | admin | Change the e-mail or Telegram channel |
+| POST | `/api/v1/notices/test` | session or administrator token | admin | Send a test notice by one channel |
+| POST | `/api/v1/notices/report` | ingest token | - | Send a report by the channels that are on |
 
 ### Server rate limits
 
