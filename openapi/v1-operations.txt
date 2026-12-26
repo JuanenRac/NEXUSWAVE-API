@@ -90,3 +90,5 @@ GET /api/v1/time/zones
 GET /api/v1/audio/points
 PUT /api/v1/audio/listen
 GET /api/v1/audio/listen/{point}
+GET /api/v1/nodes/{node_id}/rds
+POST /api/v1/nodes/{node_id}/frequency

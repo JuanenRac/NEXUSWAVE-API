@@ -47,6 +47,7 @@ File: `openapi/nexuswave-server.openapi.json`.
 | PUT | `/api/v1/alarm-settings` | session or administrator token | admin, technician | Set the language of the alarm messages (administrator or technician) |
 | POST | `/api/v1/nodes/{node_id}/commands` | session or administrator token | admin, technician, operator | Send an order to a node over MQTT; the node answers ACK or NACK and then done or failed; an operator may not send `restart` |
 | GET | `/api/v1/commands` | session or administrator token | admin, technician, operator | The latest orders and what became of them, newest first |
+| GET | `/api/v1/nodes/{node_id}/rds` | session or administrator token | admin, technician, operator | The RDS settings this server sent last to a node |
 | POST | `/api/v1/nodes/{node_id}/rds` | session or administrator token | admin, technician, operator | Send the RDS settings of a station to an RDS node over MQTT; the node checks them and answers like to any order |
 | GET | `/api/v1/nodes/{node_id}/rds-live` | session or administrator token | admin, technician, operator | Live texts of the RDS of a node |
 | PUT | `/api/v1/nodes/{node_id}/rds-live` | session or administrator token | admin, technician | Set the live texts of a node |
@@ -99,6 +100,7 @@ File: `openapi/nexuswave-server.openapi.json`.
 | GET | `/api/v1/audio/points` | none or read token or session | any | The measuring points of the audio path |
 | PUT | `/api/v1/audio/listen` | session or administrator token | admin, technician | Switch listening |
 | GET | `/api/v1/audio/listen/{point}` | session or administrator token | admin, technician, operator | Listen at a point of the audio path |
+| POST | `/api/v1/nodes/{node_id}/frequency` | session or administrator token | admin, technician | Send the FM frequency to the node of a transmitter |
 
 ### Server error codes
 
@@ -106,7 +108,7 @@ The `error` of an answer that is not a success. A client treats a code it does n
 
 | Code | Status | Operations |
 |---|---|---|
-| `admin_disabled` | 503 | 57 |
+| `admin_disabled` | 503 | 59 |
 | `already_on` | 409 | 1 |
 | `bad_address` | 400 | 1 |
 | `bad_backup` | 400 | 1 |
@@ -118,7 +120,7 @@ The `error` of an answer that is not a success. A client treats a code it does n
 | `bad_signature` | 422 | 3 |
 | `bad_signature_file` | 422 | 1 |
 | `built_in` | 409 | 2 |
-| `busy` | 409 | 11 |
+| `busy` | 409 | 12 |
 | `code_required` | 401 | 1 |
 | `conflict` | 409 | 1 |
 | `download_failed` | 502 | 1 |
@@ -126,7 +128,7 @@ The `error` of an answer that is not a success. A client treats a code it does n
 | `ews_invalid` | 400 | 1 |
 | `exists` | 409 | 1 |
 | `fault` | 409 | 1 |
-| `forbidden` | 403 | 57 |
+| `forbidden` | 403 | 59 |
 | `full` | 409 | 3 |
 | `hash_mismatch` | 422 | 3 |
 | `helper_unavailable` | 503 | 11 |
@@ -138,20 +140,20 @@ The `error` of an answer that is not a success. A client treats a code it does n
 | `mute` | 409 | 1 |
 | `new_distribution` | 409 | 1 |
 | `no_audio` | 409 | 1 |
-| `no_broker` | 503 | 10 |
+| `no_broker` | 503 | 12 |
 | `no_key` | 422 | 1 |
 | `no_plan` | 409 | 3 |
 | `no_storage` | 503 | 15 |
 | `node_firmware_off` | 403 | 2 |
-| `not_confirmed` | 400, 409 | 8 |
+| `not_confirmed` | 400, 409 | 9 |
 | `not_found` | 404 | 22 |
 | `not_installed` | 409 | 2 |
 | `not_newer` | 409 | 2 |
 | `not_on` | 409 | 1 |
 | `nothing_to_go_back_to` | 409 | 1 |
-| `payload_too_large` | 413 | 45 |
-| `rate_limited` | 429 | 90 |
-| `rejected` | 400 | 36 |
+| `payload_too_large` | 413 | 46 |
+| `rate_limited` | 429 | 92 |
+| `rejected` | 400 | 38 |
 | `restart_off` | 403 | 1 |
 | `source_off` | 403 | 4 |
 | `system_off` | 403 | 2 |
@@ -160,9 +162,9 @@ The `error` of an answer that is not a success. A client treats a code it does n
 | `tmc_invalid` | 400 | 1 |
 | `tmc_message_invalid` | 400 | 1 |
 | `too_large` | 413 | 1 |
-| `too_many_attempts` | 429 | 87 |
+| `too_many_attempts` | 429 | 89 |
 | `too_soon` | 429 | 2 |
-| `unauthorized` | 401 | 89 |
+| `unauthorized` | 401 | 91 |
 | `unknown_component` | 400 | 2 |
 | `update_off` | 403 | 6 |
 | `warning_on` | 409 | 1 |
@@ -199,6 +201,6 @@ File: `asyncapi/nexuswave-events.asyncapi.json`.
 
 | Channel | Address | Description |
 |---|---|---|
-| nodeMessage | `nexuswave/{nodeId}/{channel}` | Envelope messages of a node. The channel chain is not one of them: it carries the bare chain status (see chainStatus). The channels audio/mpx/status, audio/source/status and audio/processing/status carry telemetry (payload node_id, metrics as name and number, and simulated true when nothing was measured); the server keeps their history (GET /api/v1/history), together with that of the chain status. The channel transmitter/status carries the telemetry of the node of a transmitter in the same form (msg_type transmitter.status; metrics such as forward_power_w, frequency_mhz, power_setpoint_w, power_max_w, and fault_active, interlock_open and muted as 0 or 1). The order transmitter.power.set carries arguments.power_w in watts; the node answers ack and done, or done with limited_to_node_maximum, or nack with its reason. Alarms use the channel node/alarm/event (payload alarm of NEXUSWAVE-CORE, whose optional node_id names the node it is about). Orders use node/command (payload command; destination is the node; msg_id equals request_id) and the node answers on node/command/result with correlation_id set to that request_id, result ack or nack and later done or failed, and an optional reason in the payload; an order past its expires_ms is refused with nack. The order rds.apply carries arguments.settings, the text form of the RDS settings (key=value lines that begin with nexuswave-rds=1, at most 8192 bytes); the RDS node answers nack with the codes of the broken rules in reason, or ack and then done once the settings are kept, or failed with not_saved. The settings may carry the traffic message keys (tmc*) and the emergency warning keys (ews*, with ews_max_min, the minutes a warning lasts, 30 from the factory, 0 none) of docs/TMC_EWS.md of NEXUSWAVE-AUDIO-DSP; a node with an older engine refuses the whole text. |
+| nodeMessage | `nexuswave/{nodeId}/{channel}` | Envelope messages of a node. The channel chain is not one of them: it carries the bare chain status (see chainStatus). The channels audio/mpx/status, audio/source/status and audio/processing/status carry telemetry (payload node_id, metrics as name and number, and simulated true when nothing was measured); the server keeps their history (GET /api/v1/history), together with that of the chain status. The channel transmitter/status carries the telemetry of the node of a transmitter in the same form (msg_type transmitter.status; metrics such as forward_power_w, frequency_mhz, power_setpoint_w, power_max_w, and fault_active, interlock_open and muted as 0 or 1). The order transmitter.power.set carries arguments.power_w in watts; the node answers ack and done, or done with limited_to_node_maximum, or nack with its reason. Alarms use the channel node/alarm/event (payload alarm of NEXUSWAVE-CORE, whose optional node_id names the node it is about). Orders use node/command (payload command; destination is the node; msg_id equals request_id) and the node answers on node/command/result with correlation_id set to that request_id, result ack or nack and later done or failed, and an optional reason in the payload; an order past its expires_ms is refused with nack. The order transmitter.frequency.set carries arguments.frequency_mhz (87.5 to 108); the node answers done, or nack with power_control_off, no_transmitter_adapter, invalid_frequency or fault. The order rds.apply carries arguments.settings, the text form of the RDS settings (key=value lines that begin with nexuswave-rds=1, at most 8192 bytes); the RDS node answers nack with the codes of the broken rules in reason, or ack and then done once the settings are kept, or failed with not_saved. The settings may carry the traffic message keys (tmc*) and the emergency warning keys (ews*, with ews_max_min, the minutes a warning lasts, 30 from the factory, 0 none) of docs/TMC_EWS.md of NEXUSWAVE-AUDIO-DSP; a node with an older engine refuses the whole text. |
 | serverEvents | `/api/v1/events` |  |
 | chainStatus | `nexuswave/{nodeId}/chain` | Status of the audio chain of one node, published by the node on a fixed period. The payload is one JSON object with the fields of ChainNode (the same as one element of GET /api/v1/chain), not an envelope. Published with QoS 1 and retained, so a reader that connects late gets the last status at once. The period is a setting of the node (chain_period_ms in its settings file). A reader takes a node as gone when its updated_ms is older than x-nexuswave-stale-after-ms. A node may add simulated and meters; a server older than these fields refuses a message that carries them. |
