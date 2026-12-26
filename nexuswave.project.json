@@ -11,8 +11,8 @@
     "Python"
   ],
   "deployment_target": "Any computer with Python 3.11+",
-  "maturity": "scaffolding",
-  "evidence": "none",
+  "maturity": "functional",
+  "evidence": "simulator",
   "hardware_bound": false,
   "family": "Foundation",
   "parent": null,

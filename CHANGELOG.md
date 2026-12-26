@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
+
 ## [0.0.6] - Every contract error names its code
 
 - Contracts: every error answer now names its codes, also the ones that only said it in words (wrong or missing token, ingest not configured, unknown component, nothing to go back to, a request that cannot be read).
