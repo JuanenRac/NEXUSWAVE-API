@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Server contract: new firmware for a node (`GET /api/v1/node-firmware`, `POST /api/v1/node-firmware/image` and `/send`), off from the factory.
+- Server contract: the Debian packages of the machine (`GET /api/v1/update/system`, `POST /api/v1/update/system/check` and `/upgrade`), off from the factory.
+- Shared project tool: `ctest` runs with `--no-tests=error`, and the changelog is no longer merged with `merge=union`.
 - Server contract: `GET /api/v1/alarms` takes `lang`: messages the server knows come in that language, with `title` and `action` of the codes it has words for. `GET` and `PUT /api/v1/alarm-settings` set the language for clients that ask for none (none from the factory).
 - Server contract: the `language` of the live RDS programme is one of 26 station languages instead of the eight interface languages.
 - Server contract: the network readings of the nodes and the switch of the warning of one path down (`GET` and `PUT /api/v1/network`).

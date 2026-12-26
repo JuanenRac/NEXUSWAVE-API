@@ -74,3 +74,9 @@ POST /api/v1/notices/test
 POST /api/v1/notices/report
 GET /api/v1/alarm-settings
 PUT /api/v1/alarm-settings
+GET /api/v1/update/system
+POST /api/v1/update/system/check
+POST /api/v1/update/system/upgrade
+GET /api/v1/node-firmware
+POST /api/v1/node-firmware/image
+POST /api/v1/node-firmware/send
