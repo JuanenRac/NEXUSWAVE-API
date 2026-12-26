@@ -80,3 +80,7 @@ POST /api/v1/update/system/upgrade
 GET /api/v1/node-firmware
 POST /api/v1/node-firmware/image
 POST /api/v1/node-firmware/send
+GET /api/v1/processor
+PUT /api/v1/processor
+POST /api/v1/processor/presets
+DELETE /api/v1/processor/presets/{name}
