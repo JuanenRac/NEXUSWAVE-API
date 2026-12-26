@@ -72,3 +72,5 @@ GET /api/v1/notices
 PUT /api/v1/notices
 POST /api/v1/notices/test
 POST /api/v1/notices/report
+GET /api/v1/alarm-settings
+PUT /api/v1/alarm-settings
