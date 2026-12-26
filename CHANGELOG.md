@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Server contract: the clock of the screens has a selectable source: internet time or the time of the computer, which is given also when the system has not synchronised it (`computer_utc_ms`, `computer_synced`).
 - Server contract: the clock of the screens (`GET` and `PUT /api/v1/time`, `GET /api/v1/time/zones`): IANA time zone, internet time with a settable NTP server, and no time when none can be trusted.
 - Server contract: the measuring points of the audio path (`GET /api/v1/audio/points`) and listening at one of them (`PUT /api/v1/audio/listen`, off from the factory, and `GET /api/v1/audio/listen/{point}`).
 
