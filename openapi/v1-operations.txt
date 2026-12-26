@@ -66,3 +66,9 @@ GET /api/v1/pairing/{code}
 GET /api/v1/rds-alerts
 PUT /api/v1/rds-alerts
 POST /api/v1/nodes/{node_id}/rds-warning/end
+GET /api/v1/network
+PUT /api/v1/network
+GET /api/v1/notices
+PUT /api/v1/notices
+POST /api/v1/notices/test
+POST /api/v1/notices/report
