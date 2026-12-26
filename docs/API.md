@@ -43,6 +43,8 @@ File: `openapi/nexuswave-server.openapi.json`.
 | POST | `/api/v1/system/restart` | session or administrator token | admin | Saves and ends the server so that the service manager starts it again; off unless the server is set for it |
 | GET | `/api/v1/alarms` | none or read token or session | any | Active alarms and the latest changes, newest first, from the `node.alarm.event` messages received |
 | POST | `/api/v1/alarms/acknowledge` | session or administrator token | admin, technician, operator | Acknowledge an active alarm; it stays active until it is cleared |
+| GET | `/api/v1/alarm-settings` | none or read token or session | any | The language of the alarm messages for clients that ask for none |
+| PUT | `/api/v1/alarm-settings` | session or administrator token | admin, technician | Set the language of the alarm messages (administrator or technician) |
 | POST | `/api/v1/nodes/{node_id}/commands` | session or administrator token | admin, technician, operator | Send an order to a node over MQTT; the node answers ACK or NACK and then done or failed; an operator may not send `restart` |
 | GET | `/api/v1/commands` | session or administrator token | admin, technician, operator | The latest orders and what became of them, newest first |
 | POST | `/api/v1/nodes/{node_id}/rds` | session or administrator token | admin, technician, operator | Send the RDS settings of a station to an RDS node over MQTT; the node checks them and answers like to any order |

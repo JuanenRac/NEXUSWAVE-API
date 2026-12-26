@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Server contract: `GET /api/v1/alarms` takes `lang`: messages the server knows come in that language, with `title` and `action` of the codes it has words for. `GET` and `PUT /api/v1/alarm-settings` set the language for clients that ask for none (none from the factory).
 - Server contract: the `language` of the live RDS programme is one of 26 station languages instead of the eight interface languages.
 - Server contract: the network readings of the nodes and the switch of the warning of one path down (`GET` and `PUT /api/v1/network`).
 - Server contract: e-mail and Telegram channels of the notices, both off from the factory, with secrets that are written and never answered back (`GET` and `PUT /api/v1/notices`, `POST /api/v1/notices/test`, `POST /api/v1/notices/report`).
