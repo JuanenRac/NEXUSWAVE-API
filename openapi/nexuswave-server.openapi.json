@@ -8147,6 +8147,410 @@
           "admin"
         ]
       }
+    },
+    "/api/v1/processor": {
+      "get": {
+        "summary": "The audio processor: switch, settings, presets and readings",
+        "description": "The settings of the processor and, while one takes audio, what it measures. `meters` is left out when nothing is measured.",
+        "security": [
+          {},
+          {
+            "readToken": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician",
+          "operator",
+          "observer"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessorState"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A read token is configured and it is missing or wrong (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong read tokens from this address (`too_many_attempts`); `Retry-After` gives the seconds to wait; or over the request limit of the server (`rate_limited`)",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Switch, bypass or set the audio processor",
+        "description": "Only what is given changes. `preset` puts the settings of a preset in use and cannot be given with `settings`. A setting out of its range refuses the whole change.",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "adminToken": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessorState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not what is asked (`rejected`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The account has not the role (`forbidden`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The body is too large (`payload_too_large`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong attempts from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Neither an administrator token nor account exists (`admin_disabled`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No preset of that name (`not_found`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessorChange"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/processor/presets": {
+      "post": {
+        "summary": "Keep the settings in use as a preset",
+        "description": "A preset of the same name is written over. At most 32 presets of its own.",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "adminToken": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessorState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not what is asked (`rejected`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The account has not the role (`forbidden`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The body is too large (`payload_too_large`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong attempts from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Neither an administrator token nor account exists (`admin_disabled`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The name of a built-in preset (`built_in`) or no room for another (`full`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessorPresetName"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/processor/presets/{name}": {
+      "delete": {
+        "summary": "Delete a preset",
+        "description": "The settings in use do not change.",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "adminToken": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessorState"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The account has not the role (`forbidden`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong attempts from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Neither an administrator token nor account exists (`admin_disabled`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No preset of that name (`not_found`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A built-in preset (`built_in`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]{1,32}$"
+            }
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -12578,6 +12982,579 @@
         "required": [
           "enabled"
         ]
+      },
+      "ProcessorSettings": {
+        "type": "object",
+        "required": [
+          "input_gain_db",
+          "agc",
+          "agc_target_db",
+          "agc_max_boost_db",
+          "agc_max_cut_db",
+          "agc_gate_db",
+          "agc_attack_ms",
+          "agc_release_ms",
+          "multiband",
+          "crossover_low_hz",
+          "crossover_high_hz",
+          "low_threshold_db",
+          "low_ratio",
+          "low_attack_ms",
+          "low_release_ms",
+          "low_makeup_db",
+          "mid_threshold_db",
+          "mid_ratio",
+          "mid_attack_ms",
+          "mid_release_ms",
+          "mid_makeup_db",
+          "high_threshold_db",
+          "high_ratio",
+          "high_attack_ms",
+          "high_release_ms",
+          "high_makeup_db",
+          "output_gain_db",
+          "limiter",
+          "ceiling_db",
+          "limiter_attack_ms",
+          "limiter_release_ms",
+          "true_peak"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "input_gain_db": {
+            "type": "number",
+            "minimum": -24,
+            "maximum": 24
+          },
+          "agc": {
+            "type": "boolean"
+          },
+          "agc_target_db": {
+            "type": "number",
+            "minimum": -36,
+            "maximum": -6
+          },
+          "agc_max_boost_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 18
+          },
+          "agc_max_cut_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "agc_gate_db": {
+            "type": "number",
+            "minimum": -70,
+            "maximum": -30
+          },
+          "agc_attack_ms": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 5000
+          },
+          "agc_release_ms": {
+            "type": "number",
+            "minimum": 200,
+            "maximum": 20000
+          },
+          "multiband": {
+            "type": "boolean"
+          },
+          "crossover_low_hz": {
+            "type": "number",
+            "minimum": 60,
+            "maximum": 500
+          },
+          "crossover_high_hz": {
+            "type": "number",
+            "minimum": 1500,
+            "maximum": 8000
+          },
+          "low_threshold_db": {
+            "type": "number",
+            "minimum": -48,
+            "maximum": 0
+          },
+          "low_ratio": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "low_attack_ms": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 200
+          },
+          "low_release_ms": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 2000
+          },
+          "low_makeup_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "mid_threshold_db": {
+            "type": "number",
+            "minimum": -48,
+            "maximum": 0
+          },
+          "mid_ratio": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "mid_attack_ms": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 200
+          },
+          "mid_release_ms": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 2000
+          },
+          "mid_makeup_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "high_threshold_db": {
+            "type": "number",
+            "minimum": -48,
+            "maximum": 0
+          },
+          "high_ratio": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "high_attack_ms": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 200
+          },
+          "high_release_ms": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 2000
+          },
+          "high_makeup_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "output_gain_db": {
+            "type": "number",
+            "minimum": -24,
+            "maximum": 12
+          },
+          "limiter": {
+            "type": "boolean"
+          },
+          "ceiling_db": {
+            "type": "number",
+            "minimum": -12,
+            "maximum": 0
+          },
+          "limiter_attack_ms": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 5
+          },
+          "limiter_release_ms": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 1000
+          },
+          "true_peak": {
+            "type": "boolean"
+          }
+        },
+        "description": "Every setting of the processor, as `processor_settings` of NEXUSWAVE-CORE."
+      },
+      "ProcessorSettingsChange": {
+        "type": "object",
+        "required": [],
+        "additionalProperties": false,
+        "properties": {
+          "input_gain_db": {
+            "type": "number",
+            "minimum": -24,
+            "maximum": 24
+          },
+          "agc": {
+            "type": "boolean"
+          },
+          "agc_target_db": {
+            "type": "number",
+            "minimum": -36,
+            "maximum": -6
+          },
+          "agc_max_boost_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 18
+          },
+          "agc_max_cut_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "agc_gate_db": {
+            "type": "number",
+            "minimum": -70,
+            "maximum": -30
+          },
+          "agc_attack_ms": {
+            "type": "number",
+            "minimum": 50,
+            "maximum": 5000
+          },
+          "agc_release_ms": {
+            "type": "number",
+            "minimum": 200,
+            "maximum": 20000
+          },
+          "multiband": {
+            "type": "boolean"
+          },
+          "crossover_low_hz": {
+            "type": "number",
+            "minimum": 60,
+            "maximum": 500
+          },
+          "crossover_high_hz": {
+            "type": "number",
+            "minimum": 1500,
+            "maximum": 8000
+          },
+          "low_threshold_db": {
+            "type": "number",
+            "minimum": -48,
+            "maximum": 0
+          },
+          "low_ratio": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "low_attack_ms": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 200
+          },
+          "low_release_ms": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 2000
+          },
+          "low_makeup_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "mid_threshold_db": {
+            "type": "number",
+            "minimum": -48,
+            "maximum": 0
+          },
+          "mid_ratio": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "mid_attack_ms": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 200
+          },
+          "mid_release_ms": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 2000
+          },
+          "mid_makeup_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "high_threshold_db": {
+            "type": "number",
+            "minimum": -48,
+            "maximum": 0
+          },
+          "high_ratio": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "high_attack_ms": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 200
+          },
+          "high_release_ms": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 2000
+          },
+          "high_makeup_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "output_gain_db": {
+            "type": "number",
+            "minimum": -24,
+            "maximum": 12
+          },
+          "limiter": {
+            "type": "boolean"
+          },
+          "ceiling_db": {
+            "type": "number",
+            "minimum": -12,
+            "maximum": 0
+          },
+          "limiter_attack_ms": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 5
+          },
+          "limiter_release_ms": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 1000
+          },
+          "true_peak": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ProcessorLevels": {
+        "type": "object",
+        "required": [
+          "left",
+          "right"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "left": {
+            "$ref": "#/components/schemas/ChannelLevel"
+          },
+          "right": {
+            "$ref": "#/components/schemas/ChannelLevel"
+          }
+        }
+      },
+      "ProcessorLoudness": {
+        "type": "object",
+        "required": [
+          "momentary",
+          "short_term"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "momentary": {
+            "type": "number",
+            "minimum": -120,
+            "maximum": 10
+          },
+          "short_term": {
+            "type": "number",
+            "minimum": -120,
+            "maximum": 10
+          }
+        }
+      },
+      "ProcessorComposite": {
+        "type": "object",
+        "required": [],
+        "additionalProperties": false,
+        "properties": {
+          "deviation_khz": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "pilot_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "rds_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "ProcessorMeters": {
+        "type": "object",
+        "required": [
+          "window_ms",
+          "input",
+          "output",
+          "agc_gain_db",
+          "band_reduction_db",
+          "limiter_reduction_db"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "window_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60000
+          },
+          "input": {
+            "$ref": "#/components/schemas/ProcessorLevels"
+          },
+          "output": {
+            "$ref": "#/components/schemas/ProcessorLevels"
+          },
+          "agc_gain_db": {
+            "type": "number",
+            "minimum": -24,
+            "maximum": 18
+          },
+          "band_reduction_db": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            }
+          },
+          "limiter_reduction_db": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 120
+          },
+          "lufs": {
+            "$ref": "#/components/schemas/ProcessorLoudness"
+          },
+          "spectrum_db": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 0
+            }
+          },
+          "mpx": {
+            "$ref": "#/components/schemas/ProcessorComposite"
+          }
+        },
+        "description": "What the processor measured in the last `window_ms`, as `processor_meters` of NEXUSWAVE-CORE. A missing part is not measured; it is not zero."
+      },
+      "ProcessorPreset": {
+        "type": "object",
+        "required": [
+          "name",
+          "builtin"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]{1,32}$"
+          },
+          "builtin": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ProcessorState": {
+        "type": "object",
+        "required": [
+          "available",
+          "simulated",
+          "enabled",
+          "bypass",
+          "processing",
+          "preset",
+          "settings",
+          "presets"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "There is a processor that takes audio. False: the settings are only kept."
+          },
+          "simulated": {
+            "type": "boolean",
+            "description": "The processor and its readings are computed by a program."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "The switch of the processor. Off from the factory."
+          },
+          "bypass": {
+            "type": "boolean",
+            "description": "The audio goes round every stage."
+          },
+          "processing": {
+            "type": "boolean",
+            "description": "Available, enabled and not bypassed: the stages act on audio."
+          },
+          "preset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The preset whose settings are in use, or null."
+          },
+          "settings": {
+            "$ref": "#/components/schemas/ProcessorSettings"
+          },
+          "presets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProcessorPreset"
+            }
+          },
+          "meters": {
+            "$ref": "#/components/schemas/ProcessorMeters"
+          }
+        }
+      },
+      "ProcessorChange": {
+        "type": "object",
+        "required": [],
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "bypass": {
+            "type": "boolean"
+          },
+          "preset": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]{1,32}$"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/ProcessorSettingsChange"
+          }
+        }
+      },
+      "ProcessorPresetName": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]{1,32}$"
+          }
+        }
       }
     },
     "securitySchemes": {

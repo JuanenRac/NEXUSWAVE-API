@@ -89,6 +89,10 @@ File: `openapi/nexuswave-server.openapi.json`.
 | GET | `/api/v1/node-firmware` | session or administrator token | admin, technician | The staged image of a node, the send in course and the last ones |
 | POST | `/api/v1/node-firmware/image` | session or administrator token | admin | Upload a signed node image and verify it; sends nothing |
 | POST | `/api/v1/node-firmware/send` | session or administrator token | admin | Send the staged image to one node through its web panel; `confirm` repeats the node id |
+| GET | `/api/v1/processor` | none or read token or session | any | The audio processor: switch, settings, presets and readings |
+| PUT | `/api/v1/processor` | session or administrator token | admin, technician | Switch, bypass or set the audio processor |
+| POST | `/api/v1/processor/presets` | session or administrator token | admin, technician | Keep the settings in use as a preset |
+| DELETE | `/api/v1/processor/presets/{name}` | session or administrator token | admin, technician | Delete a preset |
 
 ### Server rate limits
 
