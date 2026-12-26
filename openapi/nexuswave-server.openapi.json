@@ -8555,7 +8555,7 @@
     "/api/v1/time": {
       "get": {
         "summary": "The clock of the screens: time, zone and where the time comes from",
-        "description": "`utc_ms` and `source` are null while there is no time that can be trusted: no time is made up.",
+        "description": "With `internet` on, `utc_ms` and `source` are null while there is no time that can be trusted. With `internet` off (computer time), the clock of the computer is given as it is and `synced` says whether the system has synchronised it.",
         "security": [
           {},
           {
@@ -14232,7 +14232,9 @@
           "machine_zone",
           "offset_minutes",
           "internet",
-          "ntp_server"
+          "ntp_server",
+          "computer_utc_ms",
+          "computer_synced"
         ],
         "additionalProperties": false,
         "properties": {
@@ -14273,6 +14275,14 @@
           },
           "ntp_server": {
             "type": "string"
+          },
+          "computer_utc_ms": {
+            "type": "integer",
+            "description": "The clock of the computer as it is."
+          },
+          "computer_synced": {
+            "type": "boolean",
+            "description": "Whether the system says that clock is synchronised."
           }
         }
       },
