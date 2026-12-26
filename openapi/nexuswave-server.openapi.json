@@ -8552,6 +8552,234 @@
         ]
       }
     },
+    "/api/v1/time": {
+      "get": {
+        "summary": "The clock of the screens: time, zone and where the time comes from",
+        "description": "`utc_ms` and `source` are null while there is no time that can be trusted: no time is made up.",
+        "security": [
+          {},
+          {
+            "readToken": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician",
+          "operator",
+          "observer"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClockState"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A read token is configured and it is missing or wrong (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong read tokens from this address (`too_many_attempts`); `Retry-After` gives the seconds to wait; or over the request limit of the server (`rate_limited`)",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Set the time zone or the internet time of the clock of the screens",
+        "description": "Only what is given changes. The time of the computer itself is never set.",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "adminToken": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClockState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not what is asked (`rejected`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The account has not the role (`forbidden`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The body is too large (`payload_too_large`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong attempts from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Neither an administrator token nor account exists (`admin_disabled`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClockChange"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/time/zones": {
+      "get": {
+        "summary": "The time zones that can be chosen",
+        "description": "IANA names; summer time is followed.",
+        "security": [
+          {},
+          {
+            "readToken": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-nexuswave-roles": [
+          "admin",
+          "technician",
+          "operator",
+          "observer"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClockZones"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A read token is configured and it is missing or wrong (`unauthorized`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many wrong read tokens from this address (`too_many_attempts`); `Retry-After` gives the seconds to wait; or over the request limit of the server (`rate_limited`)",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/audio/points": {
       "get": {
         "summary": "The measuring points of the audio path",
@@ -13989,6 +14217,96 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AudioPoint"
+            }
+          }
+        }
+      },
+      "ClockState": {
+        "type": "object",
+        "required": [
+          "synced",
+          "source",
+          "utc_ms",
+          "zone",
+          "zone_chosen",
+          "machine_zone",
+          "offset_minutes",
+          "internet",
+          "ntp_server"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "synced": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "internet",
+              "system",
+              null
+            ]
+          },
+          "utc_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "zone": {
+            "type": "string"
+          },
+          "zone_chosen": {
+            "type": "string"
+          },
+          "machine_zone": {
+            "type": "string"
+          },
+          "offset_minutes": {
+            "type": "integer"
+          },
+          "internet": {
+            "type": "boolean"
+          },
+          "ntp_server": {
+            "type": "string"
+          }
+        }
+      },
+      "ClockChange": {
+        "type": "object",
+        "required": [],
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "An IANA name, or empty for the zone of the computer"
+          },
+          "internet": {
+            "type": "boolean"
+          },
+          "ntp_server": {
+            "type": "string",
+            "maxLength": 253,
+            "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$"
+          }
+        }
+      },
+      "ClockZones": {
+        "type": "object",
+        "required": [
+          "zones"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         }

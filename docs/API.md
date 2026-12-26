@@ -93,6 +93,9 @@ File: `openapi/nexuswave-server.openapi.json`.
 | PUT | `/api/v1/processor` | session or administrator token | admin, technician | Switch, bypass or set the audio processor |
 | POST | `/api/v1/processor/presets` | session or administrator token | admin, technician | Keep the settings in use as a preset |
 | DELETE | `/api/v1/processor/presets/{name}` | session or administrator token | admin, technician | Delete a preset |
+| GET | `/api/v1/time` | none or read token or session | any | The clock of the screens: time, zone and where the time comes from |
+| PUT | `/api/v1/time` | session or administrator token | admin, technician | Set the time zone or the internet time of the clock of the screens |
+| GET | `/api/v1/time/zones` | none or read token or session | any | The time zones that can be chosen |
 | GET | `/api/v1/audio/points` | none or read token or session | any | The measuring points of the audio path |
 | PUT | `/api/v1/audio/listen` | session or administrator token | admin, technician | Switch listening |
 | GET | `/api/v1/audio/listen/{point}` | session or administrator token | admin, technician, operator | Listen at a point of the audio path |
@@ -103,7 +106,7 @@ The `error` of an answer that is not a success. A client treats a code it does n
 
 | Code | Status | Operations |
 |---|---|---|
-| `admin_disabled` | 503 | 56 |
+| `admin_disabled` | 503 | 57 |
 | `already_on` | 409 | 1 |
 | `bad_address` | 400 | 1 |
 | `bad_backup` | 400 | 1 |
@@ -123,7 +126,7 @@ The `error` of an answer that is not a success. A client treats a code it does n
 | `ews_invalid` | 400 | 1 |
 | `exists` | 409 | 1 |
 | `fault` | 409 | 1 |
-| `forbidden` | 403 | 56 |
+| `forbidden` | 403 | 57 |
 | `full` | 409 | 3 |
 | `hash_mismatch` | 422 | 3 |
 | `helper_unavailable` | 503 | 11 |
@@ -146,9 +149,9 @@ The `error` of an answer that is not a success. A client treats a code it does n
 | `not_newer` | 409 | 2 |
 | `not_on` | 409 | 1 |
 | `nothing_to_go_back_to` | 409 | 1 |
-| `payload_too_large` | 413 | 44 |
-| `rate_limited` | 429 | 87 |
-| `rejected` | 400 | 35 |
+| `payload_too_large` | 413 | 45 |
+| `rate_limited` | 429 | 90 |
+| `rejected` | 400 | 36 |
 | `restart_off` | 403 | 1 |
 | `source_off` | 403 | 4 |
 | `system_off` | 403 | 2 |
@@ -157,9 +160,9 @@ The `error` of an answer that is not a success. A client treats a code it does n
 | `tmc_invalid` | 400 | 1 |
 | `tmc_message_invalid` | 400 | 1 |
 | `too_large` | 413 | 1 |
-| `too_many_attempts` | 429 | 84 |
+| `too_many_attempts` | 429 | 87 |
 | `too_soon` | 429 | 2 |
-| `unauthorized` | 401 | 86 |
+| `unauthorized` | 401 | 89 |
 | `unknown_component` | 400 | 2 |
 | `update_off` | 403 | 6 |
 | `warning_on` | 409 | 1 |
