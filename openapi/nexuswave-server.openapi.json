@@ -613,7 +613,7 @@
             }
           },
           "401": {
-            "description": "Wrong token",
+            "description": "Wrong token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -651,7 +651,7 @@
             }
           },
           "503": {
-            "description": "Ingest is not configured",
+            "description": "Ingest is not configured (`ingest_disabled`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -686,7 +686,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -706,7 +706,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {
@@ -781,7 +781,7 @@
             }
           },
           "400": {
-            "description": "Unknown component",
+            "description": "Unknown component (`unknown_component`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -791,7 +791,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -831,7 +831,7 @@
             }
           },
           "422": {
-            "description": "The package was refused; `error` says why (for example `bad_signature`, `hash_mismatch`, `bad_package`)",
+            "description": "The package was refused; `error` says why, for example one of these (`bad_signature`, `hash_mismatch`, `bad_package`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -841,7 +841,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {
@@ -942,7 +942,7 @@
             }
           },
           "400": {
-            "description": "Unknown component",
+            "description": "Unknown component (`unknown_component`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -952,7 +952,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -992,7 +992,7 @@
             }
           },
           "422": {
-            "description": "The package was refused; `error` says why (for example `bad_signature`, `hash_mismatch`, `bad_package`)",
+            "description": "The package was refused; `error` says why, for example one of these (`bad_signature`, `hash_mismatch`, `bad_package`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1002,7 +1002,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {
@@ -1090,7 +1090,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1218,7 +1218,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1238,7 +1238,7 @@
             }
           },
           "409": {
-            "description": "Nothing to go back to, or another job is running",
+            "description": "Nothing to go back to, or another job is running (`nothing_to_go_back_to`, `busy`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1258,7 +1258,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {
@@ -7427,7 +7427,7 @@
             }
           },
           "401": {
-            "description": "Wrong token",
+            "description": "Wrong token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7465,7 +7465,7 @@
             }
           },
           "503": {
-            "description": "Ingest is not configured",
+            "description": "Ingest is not configured (`ingest_disabled`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7501,7 +7501,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7521,7 +7521,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {
@@ -7578,7 +7578,7 @@
             }
           },
           "400": {
-            "description": "The body is not JSON",
+            "description": "The body is not JSON (`invalid_json`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7588,7 +7588,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7628,7 +7628,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {
@@ -7717,7 +7717,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7757,7 +7757,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {
@@ -7813,7 +7813,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7833,7 +7833,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {
@@ -7912,7 +7912,7 @@
             }
           },
           "400": {
-            "description": "The request is not understood",
+            "description": "The request is not understood (`rejected`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7922,7 +7922,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7962,7 +7962,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {
@@ -8065,7 +8065,7 @@
             }
           },
           "400": {
-            "description": "`bad_node`, `bad_address`, `bad_fingerprint`, `bad_certificate`, `bad_password`, `not_confirmed`, or the body is not JSON",
+            "description": "The request is refused (`bad_node`, `bad_address`, `bad_fingerprint`, `bad_certificate`, `bad_password`, `not_confirmed`, `invalid_json`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8075,7 +8075,7 @@
             }
           },
           "401": {
-            "description": "Wrong or missing administrator token",
+            "description": "Wrong or missing administrator token (`unauthorized`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8115,7 +8115,7 @@
             }
           },
           "429": {
-            "description": "Too many wrong administrator tokens from this address; or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
+            "description": "Too many wrong administrator tokens from this address (`too_many_attempts`); or over the request limit of the server (`rate_limited`); `Retry-After` gives the seconds to wait",
             "content": {
               "application/json": {
                 "schema": {

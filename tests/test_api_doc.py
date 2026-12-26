@@ -31,5 +31,20 @@ class ApiDocumentTest(unittest.TestCase):
                             self.assertTrue(item[method].get("summary"))
 
 
+class ErrorCodeTest(unittest.TestCase):
+    def test_every_error_answer_names_its_code(self):
+        for _, name in make_api_doc.HTTP:
+            for operation, status, description in make_api_doc.error_answers(make_api_doc._load(name)):
+                with self.subTest(f"{name} {operation} {status}"):
+                    self.assertRegex(description, make_api_doc.CODES)
+
+    def test_the_codes_are_gathered_with_their_statuses_and_operations(self):
+        answer = {"description": "Refused (`busy`, `no_plan`); `confirm` is not one"}
+        document = {"paths": {"/a": {"post": {"responses": {"202": {"description": "(`ok`)"}, "409": answer}}},
+                              "/b": {"get": {"responses": {"503": {"description": "Off (`busy`)"}}}}}}
+        self.assertEqual(make_api_doc.error_codes(document),
+                         {"busy": (["409", "503"], 2), "no_plan": (["409"], 1)})
+
+
 if __name__ == "__main__":
     unittest.main()

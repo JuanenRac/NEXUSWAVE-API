@@ -9,9 +9,10 @@ Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENT = ROOT / "docs" / "API.md"
@@ -49,6 +50,31 @@ def roles(operation: dict[str, Any]) -> str:
     return "any" if len(declared) == 4 else ", ".join(declared)
 
 
+# The codes of an error answer are written in its description, in brackets: (`busy`, `no_plan`).
+CODES = re.compile(r"\((`[a-z0-9_]+`(?:, `[a-z0-9_]+`)*)\)")
+
+
+def error_answers(document: dict[str, Any]) -> Iterator[tuple[str, str, str]]:
+    """(operation, status, description) of every 4xx and 5xx answer of a contract."""
+    for path, item in document["paths"].items():
+        for method in METHODS:
+            for status, answer in item.get(method, {}).get("responses", {}).items():
+                if status[0] in "45":
+                    yield f"{method.upper()} {path}", status, answer.get("description", "")
+
+
+def error_codes(document: dict[str, Any]) -> dict[str, tuple[list[str], int]]:
+    """Each error code with the HTTP statuses that carry it and the number of operations that may answer it."""
+    found: dict[str, tuple[set[str], set[str]]] = {}
+    for operation, status, description in error_answers(document):
+        for group in CODES.findall(description):
+            for code in group.replace("`", "").split(", "):
+                statuses, operations = found.setdefault(code, (set(), set()))
+                statuses.add(status)
+                operations.add(operation)
+    return {code: (sorted(found[code][0]), len(found[code][1])) for code in sorted(found)}
+
+
 def build() -> str:
     lines = ["# Operations", "",
              "Written by `python scripts/make_api_doc.py` from the contract files, which are the source. "
@@ -65,6 +91,13 @@ def build() -> str:
                     lines.append(f"| {method.upper()} | `{path}` | {access(operation)} | "
                                  f"{roles(operation)} | {_cell(operation.get('summary', ''))} |")
         lines.append("")
+        codes = error_codes(document)
+        if codes:
+            lines += [f"### {title} error codes", "",
+                      "The `error` of an answer that is not a success. A client treats a code it does not know by its "
+                      "HTTP status.", "", "| Code | Status | Operations |", "|---|---|---|"]
+            lines += [f"| `{code}` | {', '.join(statuses)} | {count} |" for code, (statuses, count) in codes.items()]
+            lines.append("")
         limits = document.get("x-nexuswave-rate-limits")
         if limits:
             lines += [f"### {title} rate limits", "", "| Limit | Answer | Default | Window | Setting | What it counts |",
