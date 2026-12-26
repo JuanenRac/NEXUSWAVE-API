@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.7] - Contracts for the clock, the FM frequency and the measuring points of audio
+
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
 - Server contract: the FM frequency of a transmitter node (`POST /api/v1/nodes/{node_id}/frequency`, order `transmitter.frequency.set`, with a confirmation) and the RDS settings last sent to a node (`GET /api/v1/nodes/{node_id}/rds`).
 
