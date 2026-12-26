@@ -62,7 +62,10 @@ class AnswerTest(unittest.TestCase):
     def test_every_answer_has_a_schema(self):
         for name, operation in OPERATIONS.items():
             for status, response in operation["responses"].items():
-                self.assertIn("schema", response.get("content", {}).get("application/json", {}), f"{name} {status}")
+                content = response.get("content", {})
+                # A sound is not JSON: it is a binary file with a schema of its own.
+                kind = "audio/wav" if "audio/wav" in content else "application/json"
+                self.assertIn("schema", content.get(kind, {}), f"{name} {status}")
 
     def test_every_operation_but_liveness_can_be_limited(self):
         for name, operation in OPERATIONS.items():
