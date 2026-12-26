@@ -83,6 +83,12 @@ File: `openapi/nexuswave-server.openapi.json`.
 | PUT | `/api/v1/notices` | session or administrator token | admin | Change the e-mail or Telegram channel |
 | POST | `/api/v1/notices/test` | session or administrator token | admin | Send a test notice by one channel |
 | POST | `/api/v1/notices/report` | ingest token | - | Send a report by the channels that are on |
+| GET | `/api/v1/update/system` | session or administrator token | admin, technician | The Debian packages of the machine: the last check or upgrade |
+| POST | `/api/v1/update/system/check` | session or administrator token | admin, technician | Ask apt what an upgrade of the system would change; installs nothing |
+| POST | `/api/v1/update/system/upgrade` | session or administrator token | admin | Upgrade exactly the Debian packages of the list that was seen; never a new release of the distribution and never a restart |
+| GET | `/api/v1/node-firmware` | session or administrator token | admin, technician | The staged image of a node, the send in course and the last ones |
+| POST | `/api/v1/node-firmware/image` | session or administrator token | admin | Upload a signed node image and verify it; sends nothing |
+| POST | `/api/v1/node-firmware/send` | session or administrator token | admin | Send the staged image to one node through its web panel; `confirm` repeats the node id |
 
 ### Server rate limits
 
